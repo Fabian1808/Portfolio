@@ -40,7 +40,7 @@ No requiere instalación. Abre `index.html` en el navegador o levanta un servido
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Luego visita `http://127.0.0.1:4173/`.
+Luego visita `https://fabian1808.github.io/Portfolio/`.
 
 ## Publicación
 
