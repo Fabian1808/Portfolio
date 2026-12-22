@@ -32,16 +32,6 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos & Busin
     └── CV_Fabian_Urteaga_Ramirez.docx
 ```
 
-## Ver en local
-
-No requiere instalación. Abre `index.html` en el navegador o levanta un servidor estático:
-
-```bash
-python -m http.server 4173 --bind 127.0.0.1
-```
-
-Luego visita `https://fabian1808.github.io/Portfolio/`.
-
 ## Publicación
 
 El sitio está listo para GitHub Pages: en el repositorio, entra a **Settings → Pages**, selecciona la rama `main` y la carpeta `/ (root)`.
