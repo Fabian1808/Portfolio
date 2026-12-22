@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fabian Urteaga — Analista de Datos & Business Intelligence</title>
+  <meta name="description" content="Portafolio de Fabian Urteaga Ramírez, analista de datos e ingeniero industrial. Business Intelligence, control de costos y presupuesto en minería. Power BI, SQL, Python y SAP.">
+  <meta name="author" content="Fabian Urteaga Ramírez">
+  <meta name="theme-color" content="#07090c">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Fabian Urteaga — Datos que mueven decisiones">
+  <meta property="og:description" content="Analista de Datos & Business Intelligence. Convierto datos de costos, presupuesto y operaciones mineras en decisiones que se ven en el resultado.">
+  <meta property="og:image" content="assets/img/fabian-urteaga.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fabian Urteaga — Datos que mueven decisiones">
+  <meta name="twitter:description" content="Analista de Datos & Business Intelligence · Power BI · SQL · Python · SAP">
+  <meta name="twitter:image" content="assets/img/fabian-urteaga.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/fabian-urteaga.jpg" as="image">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/work.css">
+  <link rel="stylesheet" href="assets/css/closing.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fabian Urteaga Ramírez",
+    "jobTitle": "Analista de Datos & Business Intelligence",
+    "email": "mailto:fabianurteaga1808@gmail.com",
+    "telephone": "+51 945497604",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" },
+    "sameAs": ["https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252", "https://github.com/Fabian1808"],
+    "alumniOf": ["Universidad Tecnológica del Perú", "ESAN Graduate School of Business"],
+    "knowsAbout": ["Business Intelligence", "Power BI", "SQL", "Python", "SAP", "Control de costos", "Presupuesto OPEX y CAPEX", "Forecast", "Power Query", "Power Apps", "Power Automate"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">FU<span>.</span></div>
+      <div class="preloader__row">
+        <span class="mono">CARGANDO DATOS</span>
+        <span class="mono" id="preloaderPct">0%</span>
+      </div>
+      <div class="preloader__bar"><span id="preloaderBar"></span></div>
+      <p class="preloader__tag">Portafolio · 2026</p>
+    </div>
+  </div>
+  <noscript><style>.preloader{display:none!important}.hero__title .line>span,.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- Custom cursor / progress / grain -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#inicio" class="brand" aria-label="Fabian Urteaga — Volver al inicio">
+      <span class="brand__mark brand__mark--photo"><img src="assets/img/fabian-urteaga.jpg" alt="" width="40" height="40"></span>
+      <span class="brand__text">Fabian Urteaga<small>Data &amp; BI Analyst</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a href="#perfil" data-nav>Perfil</a>
+      <a href="#impacto" data-nav>Impacto</a>
+      <a href="#proyectos" data-nav>Proyectos</a>
+      <a href="#experiencia" data-nav>Experiencia</a>
+      <a href="#stack" data-nav>Stack</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="status-pill"><i></i> Disponible</span>
+      <a class="icon-link" href="https://github.com/Fabian1808" target="_blank" rel="noopener" aria-label="Perfil de GitHub de Fabian Urteaga" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.96.13 2.87.39 2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <a href="#contacto" class="btn btn--lime btn--sm magnetic">
+        <span>Hablemos</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
+      <a href="#inicio"><span class="mono">00</span> Inicio</a>
+      <a href="#impacto"><span class="mono">01</span> Impacto</a>
+      <a href="#perfil"><span class="mono">02</span> Perfil</a>
+      <a href="#proyectos"><span class="mono">03</span> Proyectos</a>
+      <a href="#experiencia"><span class="mono">04</span> Experiencia</a>
+      <a href="#stack"><span class="mono">05</span> Stack</a>
+      <a href="#contacto"><span class="mono">06</span> Contacto</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="mailto:fabianurteaga1808@gmail.com">fabianurteaga1808@gmail.com</a>
+      <a href="https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/Fabian1808" target="_blank" rel="noopener">GitHub ↗</a>
+      <span class="mono">Lima, Perú · GMT-5</span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--1" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
+
+      <div class="hero__grid container">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">
+            <img class="hero__avatar" src="assets/img/fabian-urteaga.jpg" alt="" width="30" height="30">
+            Analista de Datos · Business Intelligence · Perú
+          </p>
+
+          <h1 class="hero__title" id="heroTitle" aria-label="Datos que mueven decisiones.">
+            <span class="line"><span>Datos que</span></span>
+            <span class="line"><span>mueven</span></span>
+            <span class="line line--accent"><span><em>decisiones.</em></span></span>
+          </h1>
+
+          <p class="hero__lead">
+            Soy <strong>Fabian Urteaga</strong>, ingeniero industrial y analista de datos.
+            Convierto información de costos, presupuestos y operaciones mineras en
+            decisiones que se ven en el resultado.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#proyectos" class="btn btn--lime btn--lg magnetic">
+              <span>Ver casos de estudio</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
+            </a>
+            <a href="assets/CV_Fabian_Urteaga_Ramirez.docx" class="btn btn--ghost btn--lg" download>
+              <span>Descargar CV</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div>
+              <span class="mono">Actualmente</span>
+              <strong>BI · Costos y Presupuesto en Nexa Resources</strong>
+            </div>
+            <div>
+              <span class="mono">Enfoque</span>
+              <strong>Minería · Finanzas · Operaciones</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" id="heroVisual">
+          <div class="hero__orbit" aria-hidden="true"></div>
+          <div class="cockpit" id="cockpit" role="img" aria-label="Vista previa de dashboard: ahorro estimado de 3 a 4.5 millones de soles, reducción de costos de 16 por ciento, más de 180 mil marcaciones procesadas y reportes reducidos de 4 horas a 20 minutos.">
+            <div class="cockpit__top">
+              <span class="cockpit__file">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono">control_costos.pbix</span>
+              </span>
+              <span class="live-tag"><i></i> En vivo</span>
+            </div>
+
+            <div class="cockpit__head">
+              <div>
+                <span class="cockpit__label mono">Ahorro estimado · 2026</span>
+                <div class="cockpit__big">
+                  <span class="cockpit__currency">S/</span>
+                  <span data-counter="3" data-decimals="1">3.0</span><span class="cockpit__dash">–</span><span data-counter="4.5" data-decimals="1">4.5</span>
+                  <span class="cockpit__unit">M</span>
+                </div>
+              </div>
+              <div class="delta-chip">
+                <span>↓ 16%</span>
+                <small>costos</small>
+              </div>
+            </div>
+
+            <div class="cockpit__chart" aria-hidden="true">
+              <div class="chart-head">
+                <span class="mono">Presupuesto vs. real</span>
+                <div class="legend">
+                  <span><i class="dot dot--muted"></i>Presupuesto</span>
+                  <span><i class="dot dot--lime"></i>Real</span>
+                </div>
+              </div>
+              <div class="bars-wrap">
+                <div class="bars" id="bars"></div>
+                <div class="chart-tip" id="chartTip" role="presentation"></div>
+              </div>
+              <div class="chart-axis mono">
+                <span>ENE</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SET</span><span>NOV</span>
+              </div>
+            </div>
+
+            <div class="cockpit__foot" aria-hidden="true">
+              <div class="mini-kpi">
+                <span class="mono">Marcaciones procesadas</span>
+                <strong><span data-counter="180000">180,000</span>+</strong>
+              </div>
+              <div class="mini-kpi">
+                <span class="mono">Reportes de control</span>
+                <strong>4h <em>→</em> 20min</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card--1" aria-hidden="true">
+            <span class="float-card__check">
+              <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
+            </span>
+            <div>
+              <small class="mono">Horas extras evitadas</small>
+              <strong>S/ 250,000</strong>
+            </div>
+          </div>
+
+          <div class="float-card float-card--2" aria-hidden="true">
+            <div class="float-card__spark">
+              <svg viewBox="0 0 110 36" preserveAspectRatio="none">
+                <path class="spark-area" d="M0,30 C14,28 18,22 30,24 S48,18 60,20 S78,10 90,12 S102,4 110,3 L110,36 L0,36 Z"/>
+                <path class="spark-line" d="M0,30 C14,28 18,22 30,24 S48,18 60,20 S78,10 90,12 S102,4 110,3"/>
+              </svg>
+            </div>
+            <div>
+              <small class="mono">Control de sobretiempos</small>
+              <strong>de horas a minutos</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__bottom container">
+        <a href="#impacto" class="scroll-cue">
+          <span class="scroll-cue__line"><i></i></span>
+          Desliza para explorar
+        </a>
+        <span class="mono hero__loc">12°02′S 77°01′W · Lima, Perú</span>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="tickerTrack">
+        <span>Power BI</span><i>✦</i><span>SQL</span><i>✦</i><span>Python</span><i>✦</i><span>SAP FICO · FM · PS</span><i>✦</i><span>Power Query</span><i>✦</i><span>DAX</span><i>✦</i><span>Power Apps</span><i>✦</i><span>Power Automate</span><i>✦</i><span>Looker Studio</span><i>✦</i><span>Excel + VBA</span><i>✦</i><span>Dataverse</span><i>✦</i><span>AppSheet</span><i>✦</i>
+        <span>Power BI</span><i>✦</i><span>SQL</span><i>✦</i><span>Python</span><i>✦</i><span>SAP FICO · FM · PS</span><i>✦</i><span>Power Query</span><i>✦</i><span>DAX</span><i>✦</i><span>Power Apps</span><i>✦</i><span>Power Automate</span><i>✦</i><span>Looker Studio</span><i>✦</i><span>Excel + VBA</span><i>✦</i><span>Dataverse</span><i>✦</i><span>AppSheet</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ================= IMPACTO ================= -->
+    <section class="impact section section--paper" id="impacto" aria-labelledby="impactTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal><span>01</span> Impacto</p>
+            <h2 class="display" id="impactTitle" data-reveal>
+              El dashboard es el medio.<br>
+              <em class="serif">El resultado es el fin.</em>
+            </h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.1s">
+            No colecciono reportes: construyo herramientas que se usan todos los días
+            y que mueven decisiones de negocio. Estos son algunos números que salieron de ese trabajo.
+          </p>
+        </div>
+
+        <div class="impact-grid">
+          <article class="impact-card impact-card--xl" data-reveal>
+            <div class="impact-card__top">
+              <span class="mono">01 / Reducción de costos</span>
+              <span class="tag tag--light">Nexa Resources</span>
+            </div>
+            <div class="impact-card__num">
+              <span class="num-sign">−</span><span data-counter="16">16</span><sup>%</sup>
+            </div>
+            <p class="impact-card__text">
+              de reducción de costos, sustentada en el plan construido sobre
+              <strong>3 dashboards de uso diario</strong>.
+            </p>
+            <div class="impact-chart" aria-hidden="true">
+              <svg viewBox="0 0 520 130">
+                <defs>
+                  <linearGradient id="areaLime" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0a0d12" stop-opacity=".16"/>
+                    <stop offset="100%" stop-color="#0a0d12" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="22" x2="520" y2="22" class="chart-budget-line"/>
+                <text x="8" y="15" class="chart-label">Presupuesto base</text>
+                <path class="chart-area" d="M0,34 C60,34 90,42 150,52 S250,66 310,84 S410,104 460,108 S500,112 520,114 L520,130 L0,130 Z" fill="url(#areaLime)"/>
+                <path class="chart-path" d="M0,34 C60,34 90,42 150,52 S250,66 310,84 S410,104 460,108 S500,112 520,114"/>
+                <circle class="chart-dot" cx="520" cy="114" r="5"/>
+                <circle class="chart-dot-ring" cx="520" cy="114" r="11"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="impact-card impact-card--lime" data-reveal style="--delay:.08s">
+            <div class="impact-card__top">
+              <span class="mono">02 / Ahorro estimado</span>
+              <span class="impact-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 8v11H8"/></svg>
+              </span>
+            </div>
+            <div class="impact-card__num impact-card__num--sm">
+              <span class="num-currency">S/</span>
+              <span data-counter="3" data-decimals="1">3.0</span><span class="num-dash">–</span><span data-counter="4.5" data-decimals="1">4.5</span><sup>M</sup>
+            </div>
+            <p class="impact-card__text">
+              de ahorro total estimado en 2026 al integrar presupuesto, costos,
+              horas extras y marcaciones en una sola capa de verdad.
+            </p>
+            <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+
+          <article class="impact-card impact-card--dark" data-reveal>
+            <div class="impact-card__top">
+              <span class="mono">03 / Sobretiempos</span>
+              <span class="tag">Power BI + Python</span>
+            </div>
+            <div class="impact-card__num impact-card__num--sm">
+              <span class="num-currency">S/</span><span data-counter="250">250</span><span class="num-k">K</span>
+            </div>
+            <p class="impact-card__text">
+              evitados en 2026 al reconciliar <strong>+180,000 marcaciones</strong> de molinetes
+              con las horas solicitadas por el contratista de mayor volumen.
+            </p>
+            <div class="shift-row">
+              <span class="shift-chip">Turno 1</span>
+              <span class="shift-chip">Turno 2</span>
+              <span class="shift-chip">Turno 3</span>
+              <span class="shift-stamp">de horas a minutos</span>
+            </div>
+          </article>
+
+          <article class="impact-card impact-card--outline" data-reveal style="--delay:.08s">
+            <div class="impact-card__top">
+              <span class="mono">04 / Eficiencia operativa</span>
+              <span class="tag tag--light">Automatización</span>
+            </div>
+            <div class="impact-card__num impact-card__num--time">
+              <span data-counter="4">4</span><small>h</small>
+              <span class="num-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
+              </span>
+              <span data-counter="20">20</span><small>min</small>
+            </div>
+            <p class="impact-card__text">
+              para los reportes de control de costos que llegan a gerencia, jefaturas y comités.
+              Automatizados con Power Query, Power Apps y Power Automate.
+            </p>
+            <div class="timebar" aria-hidden="true">
+              <span class="timebar__before">Antes · 4 horas</span>
+              <span class="timebar__after">Ahora · 20 min</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PERFIL ================= -->
+    <section class="profile section" id="perfil" aria-labelledby="profileTitle">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow" data-reveal><span>02</span> Perfil</p>
+            <h2 class="display" id="profileTitle" data-reveal>
+              Pienso como analista.<br>
+              <em class="serif">Decido como negocio.</em>
+            </h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.1s">
+            Ingeniero Industrial (décimo superior, UTP) con especialización en Analítica de Datos (ESAN)
+            y más de 2 años conectando operaciones, finanzas y datos en minería y servicios.
+          </p>
+        </div>
+
+        <div class="profile__layout">
+          <aside class="profile__aside" data-reveal>
+            <figure class="profile-card">
+              <div class="profile-card__photo">
+                <img src="assets/img/fabian-urteaga.jpg" alt="Retrato de Fabian Urteaga Ramírez" width="400" height="400" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>Fabian Urteaga Ramírez</strong>
+                <span class="profile-card__role">Analista de Datos &amp; Business Intelligence</span>
+                <span class="profile-card__meta mono"><i></i> Lima, Perú · Disponible</span>
+              </figcaption>
+            </figure>
+            <div class="profile__quote">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>No se trata de tener más datos. Se trata de hacer <em>mejores preguntas</em> y convertir las respuestas en acciones.</p>
+            </div>
+            <dl class="profile__facts">
+              <div><dt class="mono">Base</dt><dd>Lima, Perú</dd></div>
+              <div><dt class="mono">Disponibilidad</dt><dd>Unidad minera · 14×7 · Remoto</dd></div>
+              <div><dt class="mono">Idiomas</dt><dd>Español nativo · Inglés avanzado</dd></div>
+              <div><dt class="mono">Formación</dt><dd>Ing. Industrial · Especialización en Analítica de Datos</dd></div>
+            </dl>
+          </aside>
+
+          <div class="pipeline" id="pipeline" data-reveal style="--delay:.12s">
+            <p class="pipeline__hint mono">[ Selecciona una etapa para explorar ]</p>
+            <div class="pipeline__steps" role="tablist" aria-label="Etapas de mi proceso de trabajo">
+              <button class="pipe-step is-active" id="pipe-tab-0" type="button" role="tab" aria-selected="true" aria-controls="pipe-panel" tabindex="0" data-step="0">
+                <span class="pipe-step__num mono">01</span>
+                <span class="pipe-step__name">Integrar</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+              <button class="pipe-step" id="pipe-tab-1" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="1">
+                <span class="pipe-step__num mono">02</span>
+                <span class="pipe-step__name">Modelar</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+              <button class="pipe-step" id="pipe-tab-2" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="2">
+                <span class="pipe-step__num mono">03</span>
+                <span class="pipe-step__name">Analizar</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+              <button class="pipe-step" id="pipe-tab-3" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="3">
+                <span class="pipe-step__num mono">04</span>
+                <span class="pipe-step__name">Decidir</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="pipeline__panel" id="pipe-panel" role="tabpanel" aria-labelledby="pipe-tab-0" tabindex="0">
+              <div class="pipe-panel__content" id="pipeContent">
+                <span class="pipe-panel__kicker mono">ETAPA 01 / 04</span>
+                <h3>Integrar</h3>
+                <p>Reúno y depuro datos que viven en distintos sistemas: SAP, Access, Excel, cubos y bases SQL. Si el dato no es confiable, ninguna decisión aguas abajo lo será.</p>
+                <div class="chip-row">
+                  <span class="chip">Power Query</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">SAP</span>
+                </div>
+              </div>
+              <div class="pipe-panel__viz" id="pipeViz" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYECTOS ================= -->
+    <section class="projects section section--paper" id="proyectos" aria-labelledby="projectsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal><span>03</span> Casos de estudio</p>
+            <h2 class="display" id="projectsTitle" data-reveal>
+              Proyectos que<br>
+              <em class="serif">pasaron a producción.</em>
+            </h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.1s">
+            Cada caso empieza con una pregunta de negocio y termina con una decisión.
+            Haz clic en cualquiera para ver el reto, lo que hice y el impacto.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Proyecto destacado -->
+          <article class="project project--featured" data-project="sobretiempos" data-cursor="VER CASO" data-reveal>
+            <div class="project__visual project__visual--match" aria-hidden="true">
+              <div class="match__head">
+                <span class="mono">MOLINETES × HORAS SOLICITADAS</span>
+                <span class="match__badge"><i></i> Reconciliación</span>
+              </div>
+              <div class="match">
+                <div class="match__col">
+                  <span class="mono match__col-label">Marcaciones · 3 turnos</span>
+                  <div class="match__viewport"><div class="match__stream" id="streamLeft"></div></div>
+                </div>
+                <div class="match__core">
+                  <span class="match__ring"></span>
+                  <span class="match__ring match__ring--2"></span>
+                  <span class="mono">COINCIDENCIAS</span>
+                  <strong><span data-counter="180000">180,000</span>+</strong>
+                  <small>registros reconciliados</small>
+                </div>
+                <div class="match__col match__col--right">
+                  <span class="mono match__col-label">Horas solicitadas</span>
+                  <div class="match__viewport"><div class="match__stream" id="streamRight"></div></div>
+                </div>
+              </div>
+              <div class="match__foot">
+                <span class="match__saved"><small class="mono">EVITADOS EN 2026</small><strong>S/ 250,000</strong></span>
+                <span class="match__time"><small class="mono">TIEMPO DE REVISIÓN</small><strong>Horas <em>→</em> minutos</strong></span>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__meta mono"><span>01 · Nexa Resources</span><span>Power Query · Power BI · Python</span></div>
+              <h3>Control de sobretiempos de contratistas</h3>
+              <p>Convertí una pregunta de negocio en un análisis reproducible: ¿se están pagando horas extras que no corresponden?</p>
+              <div class="project__bottom">
+                <span class="project__result"><span class="serif">S/</span> 250,000 <small>evitados en 2026</small></span>
+                <span class="project__cta">Ver caso completo
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <button class="project__overlay" type="button" data-project="sobretiempos" aria-label="Ver caso de estudio: Control de sobretiempos de contratistas"></button>
+          </article>
+
+          <!-- Costos -->
+          <article class="project project--costos" data-project="costos" data-cursor="VER CASO" data-reveal style="--delay:.06s">
+            <div class="project__visual project__visual--costs" aria-hidden="true">
+              <div class="mini-dash">
+                <div class="mini-dash__top">
+                  <span class="mono">CONTROL DE COSTOS</span>
+                  <span class="mini-dash__pill">−16%</span>
+                </div>
+                <div class="mini-dash__value"><span>S/ 10 M</span><small>base presupuesto</small><span class="mini-dash__plus">+</span><span>US$ 7 M</span></div>
+                <div class="mini-dash__bars">
+                  <i style="--h:92%"></i><i style="--h:86%"></i><i style="--h:78%"></i><i style="--h:74%"></i><i style="--h:66%"></i><i style="--h:61%"></i><i style="--h:57%"></i><i style="--h:52%"></i>
+                </div>
+                <div class="mini-dash__axis mono"><span>Presupuesto</span><span>Real</span></div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__meta mono"><span>02 · Nexa Resources</span><span>Power BI · Power Pivot</span></div>
+              <h3>Plan de reducción de costos con 3 dashboards</h3>
+              <p>Tres tableros de uso diario para controlar presupuesto, costos, horas extras y marcaciones.</p>
+              <div class="project__bottom">
+                <span class="project__result"><span class="serif">−</span>16% <small>en costos</small></span>
+                <span class="project__cta">Ver caso
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <button class="project__overlay" type="button" data-project="costos" aria-label="Ver caso de estudio: Plan de reducción de costos con 3 dashboards"></button>
+          </article>
+
+          <!-- Almacén -->
+          <article class="project project--almacen" data-project="almacen" data-cursor="VER CASO" data-reveal style="--delay:.1s">
+            <div class="project__visual project__visual--warehouse" aria-hidden="true">
+              <div class="warehouse">
+                <div class="warehouse__grid">
+                  <i></i><i></i><i class="is-out"></i><i></i><i></i><i></i>
+                  <i></i><i class="is-out"></i><i></i><i></i><i class="is-out"></i><i></i>
+                  <i></i><i></i><i></i><i class="is-out"></i><i></i><i></i>
+                  <i class="is-out"></i><i></i><i></i><i></i><i></i><i class="is-out"></i>
+                </div>
+                <span class="warehouse__scan"></span>
+                <div class="warehouse__tag">
+                  <span class="mono">SALIDAS VALIDADAS</span>
+                  <strong>S/ 150,000+</strong>
+                  <small>evitados</small>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__meta mono"><span>03 · Nexa Resources</span><span>Automatización · Valorización</span></div>
+              <h3>Control automatizado de salidas de almacén</h3>
+              <p>Diseñé e implementé el control que antes no existía: cada salida validada contra costos y valorizaciones.</p>
+              <div class="project__bottom">
+                <span class="project__result">+<span class="serif">S/</span> 150,000 <small>evitados</small></span>
+                <span class="project__cta">Ver caso
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <button class="project__overlay" type="button" data-project="almacen" aria-label="Ver caso de estudio: Control automatizado de salidas de almacén"></button>
+          </article>
+
+          <!-- ETL -->
+          <article class="project project--etl" data-project="etl" data-cursor="VER CASO" data-reveal>
+            <div class="project__visual project__visual--etl" aria-hidden="true">
+              <div class="etl">
+                <div class="etl__sources">
+                  <span class="etl-node"><i>DB</i> Access 01</span>
+                  <span class="etl-node"><i>DB</i> Access 02</span>
+                </div>
+                <div class="etl__flow"><span></span><span></span><span></span></div>
+                <div class="etl__core">
+                  <span class="mono">ETL</span>
+                  <strong>2M+</strong>
+                  <small>filas unificadas</small>
+                </div>
+                <div class="etl__flow etl__flow--right"><span></span><span></span><span></span></div>
+                <div class="etl__target">
+                  <span class="etl-target__icon"><i></i><i></i><i></i><i></i></span>
+                  <span class="mono">Power BI</span>
+                  <small>En línea</small>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__meta mono"><span>04 · Datos de suministros</span><span>Python · Power Query · Power BI</span></div>
+              <h3>ETL en Python y Power BI para suministros</h3>
+              <p>Unifiqué dos bases de Access con más de 2 millones de filas y las convertí en un modelo de seguimiento en línea.</p>
+              <div class="project__bottom">
+                <span class="project__result">2M+ <small>filas procesadas</small></span>
+                <span class="project__cta">Ver caso
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <button class="project__overlay" type="button" data-project="etl" aria-label="Ver caso de estudio: ETL en Python y Power BI para suministros"></button>
+          </article>
+
+          <!-- Low-code -->
+          <article class="project project--lowcode" data-project="lowcode" data-cursor="VER CASO" data-reveal style="--delay:.06s">
+            <div class="project__visual project__visual--lowcode" aria-hidden="true">
+              <div class="apps">
+                <div class="app-card">
+                  <div class="app-card__bar"><i></i><i></i><i></i><span class="mono">NEXA</span></div>
+                  <span class="app-card__icon">
+                    <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg>
+                  </span>
+                  <strong>Sistema Central de Contratos</strong>
+                  <small>Power Apps</small>
+                  <span class="app-card__live"><i></i> Tiempo real</span>
+                </div>
+                <div class="app-card app-card--back">
+                  <div class="app-card__bar"><i></i><i></i><i></i><span class="mono">OCA GLOBAL</span></div>
+                  <span class="app-card__icon">
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 21h8M12 17v4M8 11h3M14 11h2"/></svg>
+                  </span>
+                  <strong>OperationSmart</strong>
+                  <small>AppSheet</small>
+                  <span class="app-card__live"><i></i> Tiempo real</span>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__meta mono"><span>05 · Nexa Resources + OCA Global</span><span>Power Apps · AppSheet</span></div>
+              <h3>Aplicaciones low-code con monitoreo en tiempo real</h3>
+              <p>Arquitectura de tablas y modelo de datos para dos apps que digitalizan y monitorean procesos en tiempo real.</p>
+              <div class="project__bottom">
+                <span class="project__result">2 <small>apps · 2 organizaciones</small></span>
+                <span class="project__cta">Ver caso
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+            <button class="project__overlay" type="button" data-project="lowcode" aria-label="Ver caso de estudio: Aplicaciones low-code con monitoreo en tiempo real"></button>
+          </article>
+        </div>
+
+        <p class="projects__note" data-reveal>* Resultados corresponden a proyectos desarrollados en Nexa Resources. Los datos sensibles han sido omitidos o generalizados.</p>
+
+        <!-- GitHub: repositorios abiertos -->
+        <div class="gh" id="github" data-reveal>
+          <div class="gh__glow" aria-hidden="true"></div>
+          <div class="gh__head">
+            <div>
+              <p class="gh__kicker mono"><span class="status-dot" aria-hidden="true"></span> github.com/Fabian1808</p>
+              <h3 class="gh__title">Proyectos en <em class="serif">GitHub.</em></h3>
+            </div>
+            <div class="gh__intro">
+              <p>Seis proyectos de portafolio con datos públicos o sintéticos, documentados y reproducibles. Explora el código, los notebooks y los tableros.</p>
+              <a class="btn btn--lime btn--sm magnetic" href="https://github.com/Fabian1808" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.96.13 2.87.39 2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>Ver perfil en GitHub</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="gh-grid">
+            <a class="repo" href="https://github.com/Fabian1808/mining-cost-control" target="_blank" rel="noopener" data-cursor="ABRIR REPO">
+              <div class="repo__top">
+                <span class="repo__cat mono">Costos · Forecast</span>
+                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <h4 class="repo__name">mining-cost-control</h4>
+              <p class="repo__desc">Control de costos, presupuestos y forecast para una mina subterránea ficticia: OPEX/CAPEX, costos unitarios, contratistas y evaluación económica.</p>
+              <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">DuckDB</span><span class="chip chip--dark">Streamlit</span><span class="chip chip--dark">Plotly</span></div>
+              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="repo" href="https://github.com/Fabian1808/Maintenance-planning-control-tower" target="_blank" rel="noopener" data-cursor="ABRIR REPO">
+              <div class="repo__top">
+                <span class="repo__cat mono">Mantenimiento · SAP PM</span>
+                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <h4 class="repo__name">Maintenance-planning-control-tower</h4>
+              <p class="repo__desc">Torre de control de planificación de mantenimiento inspirada en SAP PM: del aviso a la orden, del backlog a la parada mayor. KPIs de confiabilidad y tablero Power BI de 6 páginas.</p>
+              <div class="repo__tags"><span class="chip chip--dark">Power BI</span><span class="chip chip--dark">SQL</span><span class="chip chip--dark">Python</span><span class="chip chip--dark">SAP PM</span></div>
+              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="repo" href="https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC" target="_blank" rel="noopener" data-cursor="ABRIR REPO">
+              <div class="repo__top">
+                <span class="repo__cat mono">Finanzas · XBRL</span>
+                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <h4 class="repo__name">Analisis_Financiero_Integral_SEC</h4>
+              <p class="repo__desc">Estados financieros XBRL de la SEC (2025Q1–2026Q3): 25.8 millones de hechos contables en DuckDB para medir crecimiento, rentabilidad y riesgo.</p>
+              <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">DuckDB</span><span class="chip chip--dark">XBRL</span><span class="chip chip--dark">Finanzas</span></div>
+              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="repo" href="https://github.com/Fabian1808/SLA_anomalias_y_forecast" target="_blank" rel="noopener" data-cursor="ABRIR REPO">
+              <div class="repo__top">
+                <span class="repo__cat mono">SLA · Series de tiempo</span>
+                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <h4 class="repo__name">SLA_anomalias_y_forecast</h4>
+              <p class="repo__desc">Análisis de 2,330 tickets de soporte técnico (2023): ¿se cumple el SLA, está empeorando, dónde falla y qué esperar en las próximas 8 semanas?</p>
+              <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">pandas</span><span class="chip chip--dark">SLA</span><span class="chip chip--dark">Forecast</span></div>
+              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="repo" href="https://github.com/Fabian1808/IA-BA-Assistant" target="_blank" rel="noopener" data-cursor="ABRIR REPO">
+              <div class="repo__top">
+                <span class="repo__cat mono">IA · Business Analyst</span>
+                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <h4 class="repo__name">IA-BA-Assistant</h4>
+              <p class="repo__desc">Asistente de business analyst con IA: ETL automático sobre CSV o Excel, análisis interactivo y aprendizaje continuo (RLHF).</p>
+              <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">FastAPI</span><span class="chip chip--dark">Streamlit</span><span class="chip chip--dark">Polars</span></div>
+              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="repo" href="https://github.com/Fabian1808/LiveMap" target="_blank" rel="noopener" data-cursor="ABRIR REPO">
+              <div class="repo__top">
+                <span class="repo__cat mono">GIS · Tiempo real</span>
+                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <h4 class="repo__name">LiveMap</h4>
+              <p class="repo__desc">Gestión de servicios de campo con GIS, monitoreo en tiempo real y administración de técnicos: dashboard operativo, demos en vivo y backend geoespacial.</p>
+              <div class="repo__tags"><span class="chip chip--dark">JavaScript</span><span class="chip chip--dark">GIS</span><span class="chip chip--dark">PostGIS</span><span class="chip chip--dark">React</span></div>
+              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCIA ================= -->
+    <section class="experience section" id="experiencia" aria-labelledby="expTitle">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow" data-reveal><span>04</span> Trayectoria</p>
+            <h2 class="display" id="expTitle" data-reveal>
+              De la operación<br>
+              <em class="serif">a la estrategia.</em>
+            </h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.1s">
+            Más de dos años acumulando experiencia entre logística, control de gestión, HSE y Business Intelligence.
+            Cada rol me dio una capa distinta del negocio.
+          </p>
+        </div>
+
+        <div class="exp-layout">
+          <div class="exp-list" role="tablist" aria-label="Experiencia profesional" aria-orientation="vertical">
+            <button class="exp-item is-active" id="exp-tab-0" type="button" role="tab" aria-selected="true" aria-controls="expDetail" tabindex="0" data-exp="0">
+              <span class="exp-item__date mono">Jun 2026 — Actualidad</span>
+              <span class="exp-item__role">Practicante de Business Intelligence<small>Costos y Presupuesto</small></span>
+              <span class="exp-item__company">Nexa Resources <i>Actual</i></span>
+              <span class="exp-item__arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="exp-item" id="exp-tab-1" type="button" role="tab" aria-selected="false" aria-controls="expDetail" tabindex="-1" data-exp="1">
+              <span class="exp-item__date mono">Ene 2026 — Jun 2026</span>
+              <span class="exp-item__role">Analista de Control de Gestión<small>Presupuesto y cierre de mes</small></span>
+              <span class="exp-item__company">OCA Global</span>
+              <span class="exp-item__arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="exp-item" id="exp-tab-2" type="button" role="tab" aria-selected="false" aria-controls="expDetail" tabindex="-1" data-exp="2">
+              <span class="exp-item__date mono">Oct 2025 — Ene 2026</span>
+              <span class="exp-item__role">Analista de Operaciones y Control de Costos<small>Centros de costo y productividad</small></span>
+              <span class="exp-item__company">Dominion</span>
+              <span class="exp-item__arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="exp-item" id="exp-tab-3" type="button" role="tab" aria-selected="false" aria-controls="expDetail" tabindex="-1" data-exp="3">
+              <span class="exp-item__date mono">May 2025 — Oct 2025</span>
+              <span class="exp-item__role">Asistente de Análisis de Datos HSE<small>Indicadores y sostenibilidad</small></span>
+              <span class="exp-item__company">OCA Global</span>
+              <span class="exp-item__arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="exp-item" id="exp-tab-4" type="button" role="tab" aria-selected="false" aria-controls="expDetail" tabindex="-1" data-exp="4">
+              <span class="exp-item__date mono">Jun 2024 — May 2025</span>
+              <span class="exp-item__role">Practicante de Control de Gestión<small>Reportes y análisis de costos</small></span>
+              <span class="exp-item__company">OCA Global</span>
+              <span class="exp-item__arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="exp-item" id="exp-tab-5" type="button" role="tab" aria-selected="false" aria-controls="expDetail" tabindex="-1" data-exp="5">
+              <span class="exp-item__date mono">Dic 2022 — Mar 2023</span>
+              <span class="exp-item__role">Operador de Logística<small>Inventarios y despacho</small></span>
+              <span class="exp-item__company">OCA Global</span>
+              <span class="exp-item__arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="exp-detail" id="expDetail" role="tabpanel" aria-labelledby="exp-tab-0" tabindex="0">
+            <div class="exp-detail__inner" id="expDetailInner">
+              <div class="exp-detail__top">
+                <span class="exp-detail__index mono">01 / 06</span>
+                <span class="tag">Actual</span>
+              </div>
+              <h3 class="exp-detail__company">Nexa Resources</h3>
+              <p class="exp-detail__role">Practicante de Business Intelligence <span>· Costos y Presupuesto</span></p>
+              <p class="exp-detail__period mono">Jun 2026 — Actualidad · Perú</p>
+              <p class="exp-detail__summary">Administro dashboards de uso diario, controlo el gasto frente al presupuesto y convierto hallazgos en decisiones de ahorro para la unidad minera.</p>
+              <ul class="exp-detail__list">
+                <li>Administro y mantengo 3 dashboards en Power BI y Power Pivot (presupuesto y costos, horas extras y marcaciones diarias de contratistas) que los analistas usan todos los días.</li>
+                <li>Reconcilié +180,000 marcaciones de molinetes de 3 turnos con las horas solicitadas por el contratista de mayor volumen (Power Query, Power BI y Python), con validación con el contratista.</li>
+                <li>Controlo el gasto diario contra el presupuesto (base de S/ 10 M y US$ 7 M): tendencias, desviaciones, inductores de costo y oportunidades de ahorro.</li>
+              </ul>
+              <div class="exp-detail__tags">
+                <span class="chip chip--dark">Power BI</span><span class="chip chip--dark">Power Pivot</span><span class="chip chip--dark">SAP</span><span class="chip chip--dark">Python</span><span class="chip chip--dark">Power Query</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="stack section section--paper" id="stack" aria-labelledby="stackTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal><span>05</span> Stack &amp; formación</p>
+            <h2 class="display" id="stackTitle" data-reveal>
+              Herramientas para<br>
+              <em class="serif">todo el ciclo del dato.</em>
+            </h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.1s">
+            Desde la extracción y limpieza hasta el tablero que se discute en comité.
+            Elijo la herramienta por el problema, no al revés.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-col" data-reveal>
+            <div class="stack-col__top"><span class="mono">01 / BI &amp; Visualización</span><span class="stack-col__icon" aria-hidden="true">◒</span></div>
+            <h3>Power BI</h3>
+            <p>Del modelo al tablero ejecutivo, con métricas que se entienden y se usan.</p>
+            <div class="chip-row">
+              <span class="chip chip--light">Power BI</span><span class="chip chip--light">DAX</span><span class="chip chip--light">Modelado</span><span class="chip chip--light">Power Pivot</span><span class="chip chip--light">Cubos de datos</span><span class="chip chip--light">Looker Studio</span>
+            </div>
+          </article>
+          <article class="stack-col" data-reveal style="--delay:.06s">
+            <div class="stack-col__top"><span class="mono">02 / Datos &amp; Programación</span><span class="stack-col__icon" aria-hidden="true">⌘</span></div>
+            <h3>Python + SQL</h3>
+            <p>Integrar, depurar y analizar datos con flujos reproducibles.</p>
+            <div class="chip-row">
+              <span class="chip chip--light">Python</span><span class="chip chip--light">pandas</span><span class="chip chip--light">numpy</span><span class="chip chip--light">SQL</span><span class="chip chip--light">Azure SQL</span><span class="chip chip--light">BigQuery</span><span class="chip chip--light">Power Query</span><span class="chip chip--light">Access</span>
+            </div>
+          </article>
+          <article class="stack-col" data-reveal style="--delay:.12s">
+            <div class="stack-col__top"><span class="mono">03 / ERP &amp; Control de Gestión</span><span class="stack-col__icon" aria-hidden="true">▦</span></div>
+            <h3>SAP + Finanzas</h3>
+            <p>El lenguaje del negocio: presupuesto, costo, cierre y caja.</p>
+            <div class="chip-row">
+              <span class="chip chip--light">SAP FICO</span><span class="chip chip--light">SAP FM</span><span class="chip chip--light">SAP PS</span><span class="chip chip--light">OPEX / CAPEX</span><span class="chip chip--light">Forecast</span><span class="chip chip--light">Cierre de mes</span><span class="chip chip--light">Excel + VBA</span>
+            </div>
+          </article>
+          <article class="stack-col" data-reveal style="--delay:.18s">
+            <div class="stack-col__top"><span class="mono">04 / Automatización &amp; IA</span><span class="stack-col__icon" aria-hidden="true">✦</span></div>
+            <h3>Power Platform</h3>
+            <p>Automatizar lo repetitivo y usar IA con criterio y revisión.</p>
+            <div class="chip-row">
+              <span class="chip chip--light">Power Apps</span><span class="chip chip--light">Power Automate</span><span class="chip chip--light">AppSheet</span><span class="chip chip--light">Dataverse</span><span class="chip chip--light">LLMs &amp; agentes</span><span class="chip chip--light">VBA</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="credentials">
+          <div class="credentials__block" data-reveal>
+            <div class="credentials__head">
+              <h3 class="credentials__title"><span class="mono">A /</span> Formación académica</h3>
+              <span class="credentials__count mono">02 programas</span>
+            </div>
+            <div class="edu-grid">
+              <div class="edu-row">
+                <span class="edu-badge">UTP</span>
+                <div><strong>Ingeniería Industrial</strong><small>Universidad Tecnológica del Perú · Titulado · Décimo superior</small></div>
+              </div>
+              <div class="edu-row">
+                <span class="edu-badge edu-badge--lime">ESAN</span>
+                <div><strong>Especialización en Analítica de Datos</strong><small>ESAN Graduate School of Business</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="credentials__block" data-reveal style="--delay:.08s">
+            <div class="credentials__head">
+              <h3 class="credentials__title"><span class="mono">B /</span> Certificaciones</h3>
+              <span class="credentials__count mono">17 certificaciones · 10 emisores</span>
+            </div>
+            <div class="cert-groups">
+              <article class="cert-group">
+                <header class="cert-group__head">
+                  <span class="cert-group__index mono" aria-hidden="true">01</span>
+                  <h4>Business Intelligence &amp; Datos</h4>
+                  <span class="cert-group__num mono">05</span>
+                </header>
+                <ul class="cert-list">
+                  <li class="cert-item"><span class="cert-name">Análisis de Datos con Power BI</span><span class="cert-issuer">Grupo Romero</span></li>
+                  <li class="cert-item"><span class="cert-name">Power BI Avanzado</span><span class="cert-issuer">IBM</span></li>
+                  <li class="cert-item"><span class="cert-name">Data Analyst Associate</span><span class="cert-issuer">DataCamp</span></li>
+                  <li class="cert-item"><span class="cert-name">Data Analytics Essentials</span><span class="cert-issuer">Cisco Networking Academy</span></li>
+                  <li class="cert-item"><span class="cert-name">Excel Avanzado</span><span class="cert-issuer">Udemy</span></li>
+                </ul>
+              </article>
+
+              <article class="cert-group">
+                <header class="cert-group__head">
+                  <span class="cert-group__index mono" aria-hidden="true">02</span>
+                  <h4>Python &amp; SQL</h4>
+                  <span class="cert-group__num mono">05</span>
+                </header>
+                <ul class="cert-list">
+                  <li class="cert-item"><span class="cert-name">SQL (Advanced) Certificate</span><span class="cert-issuer">HackerRank</span></li>
+                  <li class="cert-item"><span class="cert-name">Python for Data Science</span><span class="cert-issuer">IBM</span></li>
+                  <li class="cert-item"><span class="cert-name">Data Analysis with Python</span><span class="cert-issuer">IBM</span></li>
+                  <li class="cert-item"><span class="cert-name">Data Visualization with Python</span><span class="cert-issuer">IBM</span></li>
+                  <li class="cert-item"><span class="cert-name">Análisis de Datos con Python</span><span class="cert-issuer">freeCodeCamp</span></li>
+                </ul>
+              </article>
+
+              <article class="cert-group">
+                <header class="cert-group__head">
+                  <span class="cert-group__index mono" aria-hidden="true">03</span>
+                  <h4>IA &amp; Transformación</h4>
+                  <span class="cert-group__num mono">04</span>
+                </header>
+                <ul class="cert-list">
+                  <li class="cert-item"><span class="cert-name">Google: Inteligencia Artificial y productividad</span><span class="cert-issuer">Santander Perú</span></li>
+                  <li class="cert-item"><span class="cert-name">Responsible prompting: maximize AI in your business</span><span class="cert-issuer">Santander Perú</span></li>
+                  <li class="cert-item"><span class="cert-name">AI-Powered Performance Ads Certification</span><span class="cert-issuer">Google Digital Academy (Skillshop)</span></li>
+                  <li class="cert-item"><span class="cert-name">Digital Transformation</span><span class="cert-issuer">Santander Perú</span></li>
+                </ul>
+              </article>
+
+              <article class="cert-group">
+                <header class="cert-group__head">
+                  <span class="cert-group__index mono" aria-hidden="true">04</span>
+                  <h4>Analítica web &amp; Metodologías</h4>
+                  <span class="cert-group__num mono">03</span>
+                </header>
+                <ul class="cert-list">
+                  <li class="cert-item"><span class="cert-name">Google Analytics Certification</span><span class="cert-issuer">Google Digital Academy (Skillshop)</span></li>
+                  <li class="cert-item"><span class="cert-name">Dive Deeper into GA4 Data and Reports</span><span class="cert-issuer">Google Digital Academy (Skillshop)</span></li>
+                  <li class="cert-item"><span class="cert-name">Scrum Foundation Professional Certification (SFPC™)</span><span class="cert-issuer">CertiProf</span></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="contact section" id="contacto" aria-labelledby="contactTitle">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="container contact__inner">
+        <p class="eyebrow" data-reveal><span>06</span> Contacto</p>
+        <div class="contact__head">
+          <h2 class="contact__title" id="contactTitle" data-reveal>
+            ¿Tienes un reto<br>
+            donde los datos<br>
+            <em class="serif">deban decidir?</em>
+          </h2>
+          <div class="contact__cta" data-reveal style="--delay:.1s">
+            <p>Estoy disponible para roles de <strong>Analista de Datos / BI</strong> en minería, finanzas u operaciones, en unidad minera (14×7) o remoto.</p>
+            <a href="mailto:fabianurteaga1808@gmail.com" class="contact__mail magnetic">
+              <span class="contact__mail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
+              </span>
+              <span class="contact__mail-text">fabianurteaga1808@gmail.com</span>
+              <svg class="contact__mail-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <button class="copy-btn" id="copyEmail" type="button" data-copy="fabianurteaga1808@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
+              <span>Copiar correo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact__cards">
+          <a class="contact-card" href="https://wa.me/51945497604" target="_blank" rel="noopener" data-reveal>
+            <div class="contact-card__top">
+              <span class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              </span>
+              <span class="contact-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="contact-card__body">
+              <span class="mono">01 / Teléfono · WhatsApp</span>
+              <strong>+51 945 497 604</strong>
+            </div>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252" target="_blank" rel="noopener" data-reveal style="--delay:.06s">
+            <div class="contact-card__top">
+              <span class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </span>
+              <span class="contact-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="contact-card__body">
+              <span class="mono">02 / LinkedIn</span>
+              <strong>/in/fabian-urteaga-ramirez</strong>
+            </div>
+          </a>
+          <a class="contact-card" href="https://github.com/Fabian1808" target="_blank" rel="noopener" data-reveal style="--delay:.12s">
+            <div class="contact-card__top">
+              <span class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.96.13 2.87.39 2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </span>
+              <span class="contact-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="contact-card__body">
+              <span class="mono">03 / GitHub</span>
+              <strong>github.com/Fabian1808</strong>
+            </div>
+          </a>
+          <a class="contact-card" href="assets/CV_Fabian_Urteaga_Ramirez.docx" download data-reveal style="--delay:.18s">
+            <div class="contact-card__top">
+              <span class="contact-card__icon contact-card__icon--stroke" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.5v11.5m0 0 4.2-4.2M12 15l-4.2-4.2M4.5 19.5h15"/></svg>
+              </span>
+              <span class="contact-card__arrow" aria-hidden="true">↓</span>
+            </div>
+            <div class="contact-card__body">
+              <span class="mono">04 / Currículum</span>
+              <strong>Descargar CV</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark">FU</span>
+        <div><strong>Fabian Urteaga Ramírez</strong><span>Analista de Datos &amp; Business Intelligence</span></div>
+      </div>
+      <div class="footer__mid">
+        <span class="status-dot" aria-hidden="true"></span> Lima, Perú · <span id="limaTime">--:--</span> GMT-5
+      </div>
+      <div class="footer__right">
+        <div class="footer__links">
+          <a href="https://github.com/Fabian1808" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="#inicio">Volver arriba ↑</a>
+        </div>
+        <span>© <span id="year">2026</span> · Hecho con datos y criterio.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal caso de estudio -->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" role="document">
+      <button class="modal__close" type="button" data-close-modal aria-label="Cerrar caso de estudio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__scroll" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/interactions.js"></script>
+</body>
+</html>
