@@ -409,6 +409,7 @@ body.menu-open .site-header { transform: none; background: transparent; border-c
 }
 .hero__copy { min-width: 0; }
 .hero__eyebrow { margin-bottom: clamp(20px, 2.3vw, 32px); color: #b3bcc9; }
+.hero__eyebrow-text { line-height: 1.55; }
 .hero__avatar {
   width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 16%; flex-shrink: 0;
   box-shadow: 0 0 0 1px rgba(200, 255, 61, 0.7), 0 0 0 4px rgba(200, 255, 61, 0.12);

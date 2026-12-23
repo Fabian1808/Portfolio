@@ -1,6 +1,8 @@
 # Portafolio — Fabian Urteaga Ramírez
 
-Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos & Business Intelligence (Lima, Perú). Sitio estático, responsive y sin dependencias de build: HTML, CSS y JavaScript vanilla.
+Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especializado en control de costos, presupuestos y Business Intelligence (Lima, Perú). Sitio estático, responsive y sin dependencias de build: HTML, CSS y JavaScript vanilla.
+
+**Sitio en vivo:** https://fabian1808.github.io/Portfolio/
 
 ## Secciones
 
@@ -29,15 +31,16 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos & Busin
     ├── fonts/      # Space Grotesk, Manrope, JetBrains Mono, Instrument Serif
     ├── img/        # retrato y favicon
     ├── js/         # datos, interacciones y efectos
-    └── CV_Fabian_Urteaga_Ramirez.docx
+    └── CV_Fabian_Urteaga_Ramirez_Analista_de_Datos.docx
 ```
 
 ## Publicación
 
-El sitio está listo para GitHub Pages: en el repositorio, entra a **Settings → Pages**, selecciona la rama `main` y la carpeta `/ (root)`.
+El sitio se publica con GitHub Pages desde la rama `main` y la carpeta `/ (root)` del repositorio.
 
 ## Enlaces
 
+- Portafolio: [fabian1808.github.io/Portfolio](https://fabian1808.github.io/Portfolio/)
 - GitHub: [github.com/Fabian1808](https://github.com/Fabian1808)
 - LinkedIn: [fabian-urteaga-ramirez-454750252](https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252)
 - Correo: [fabianurteaga1808@gmail.com](mailto:fabianurteaga1808@gmail.com)
