@@ -101,31 +101,6 @@
   const recruiterLink = button('Resumen 60 segundos', () => open(recruiter));
   const actions = $('.header-actions');
   if (actions) actions.append(recruiterLink);
-  const exp = $('#experiencia');
-  if (exp) {
-    const box = el('div', '', 'lab-controls');
-    box.append(el('span', 'Destacar experiencia por herramienta'));
-    const detail = el('div', '', 'lab-experience');
-    const tools = ['Todas', 'Power BI', 'SQL', 'Python', 'SAP'];
-    const buttons = [];
-    function select(tool) {
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === tool)));
-      detail.replaceChildren();
-      (data.experience || []).forEach(x => {
-        const bullets = x.bullets.filter(t => tool === 'Todas' || norm(t).includes(norm(tool)));
-        const tags = x.tags.filter(t => tool === 'Todas' || norm(t).includes(norm(tool)));
-        if (!bullets.length && !tags.length) return;
-        const card = el('article', '', 'lab-item');
-        card.append(el('h3', x.role + ' · ' + x.company), el('p', tags.join(' · ')));
-        bullets.forEach(t => card.append(el('p', t)));
-        detail.append(card);
-      });
-      if (!detail.children.length) detail.append(el('p', 'No hay menciones explícitas de esta herramienta en la experiencia.'));
-    }
-    tools.forEach(t => { const b = button(t, () => select(t)); buttons.push(b); box.append(b); });
-    exp.append(box, detail);
-    select('Todas');
-  }
   const demoInputs = ['#demoBudget', '#demoOvertime', '#demoControlRate'].map($);
   if (demoInputs.every(Boolean)) {
     const presets = { base: [10,12,60], optimista: [10,8,85], crisis: [12,23,25] };
@@ -156,33 +131,6 @@
     }
     sync();
   }
-  const compare = dialog('Comparar proyectos');
-  const selectors = el('div', '', 'lab-controls');
-  const selects = [el('select'), el('select')];
-  const comparison = el('div', '', 'lab-compare');
-  selects.forEach((s,i) => {
-    s.setAttribute('aria-label', 'Proyecto ' + (i+1));
-    Object.entries(projects).forEach(([k,p]) => { const o = el('option', p.title); o.value = k; s.append(o); });
-    s.selectedIndex = i;
-    s.addEventListener('change', renderCompare);
-    selectors.append(s);
-  });
-  function renderCompare() {
-    comparison.replaceChildren();
-    if (selects[0].value === selects[1].value) { comparison.append(el('p', 'Selecciona dos proyectos distintos.')); return; }
-    selects.forEach(s => {
-      const p = projects[s.value];
-      if (!p) return;
-      const card = el('article', '', 'lab-item');
-      card.append(el('h3', p.title));
-      [['Reto',p.challenge],['Rol',p.role],['Herramientas',(p.tools || []).join(' · ')],['Impacto',p.impact]].forEach(([h,t]) => card.append(el('h4',h),el('p',t)));
-      comparison.append(card);
-    });
-  }
-  compare.append(selectors, comparison);
-  renderCompare();
-  const projectsSection = $('#proyectos');
-  if (projectsSection) projectsSection.prepend(button('Comparar dos proyectos', () => open(compare)));
   const modal = $('#projectModal');
   if (modal) {
     const observer = new MutationObserver(() => {

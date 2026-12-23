@@ -54,26 +54,6 @@
       });
     },
     () => {
-      panels.append(el('p', 'Selecciona una herramienta para ver dónde aparece en mi experiencia o proyectos.'));
-      const choices = el('div', '', 'explore-nav');
-      const output = el('div', '', 'explore-grid');
-      const buttons = [];
-      function select(tool) {
-        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === tool)));
-        output.replaceChildren();
-        cases.filter(([,p]) => (p.tools || []).some(t => t.toLowerCase().includes(tool.toLowerCase()))).forEach(([key,p]) => {
-          const c = card(p.title, (p.tools || []).join(' · '));
-          c.append(btn('Ver caso', () => openCase(key)));
-          output.append(c);
-        });
-        (data.experience || []).filter(x => x.tags.some(t => t.toLowerCase().includes(tool.toLowerCase()))).forEach(x => output.append(card(x.role + ' · ' + x.company, x.summary)));
-        if (!output.children.length) output.append(el('p', 'Sin menciones explícitas para esta herramienta.'));
-      }
-      ['Power BI','SQL','Python','SAP','Power Query'].forEach(t => { const b = btn(t, () => select(t)); buttons.push(b); choices.append(b); });
-      panels.append(choices, output);
-      select('Power BI');
-    },
-    () => {
       panels.append(el('p', 'Elige una perspectiva para orientar tu recorrido.'));
       const g = grid();
       [
@@ -148,7 +128,7 @@
       panels.append(list);
     }
   ];
-  ['Impacto','Habilidades','Recorridos','Galería','Trayectoria','Simulador','Entrevista'].forEach((t,i) => {
+  ['Impacto','Recorridos','Galería','Trayectoria','Simulador','Entrevista'].forEach((t,i) => {
     const b = btn(t, () => show(i));
     tabs.push(b); nav.append(b);
   });
