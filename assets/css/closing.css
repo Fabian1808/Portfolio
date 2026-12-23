@@ -10,7 +10,7 @@
 .contact__glow {
   position: absolute; right: -18%; bottom: -48%; width: 76vw; height: 76vw; max-width: 940px; max-height: 940px;
   border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(200, 255, 61, 0.16), transparent 62%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.16), transparent 62%);
 }
 .contact__inner { position: relative; z-index: 1; }
 .contact__head {
@@ -37,7 +37,7 @@
 .contact__mail-icon {
   display: inline-grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%;
   background: var(--lime); color: var(--ink);
-  box-shadow: 0 0 0 5px rgba(200, 255, 61, 0.1), 0 16px 28px -18px rgba(200, 255, 61, 0.75);
+  box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.1), 0 16px 28px -18px rgba(var(--accent-rgb), 0.75);
   transition: transform 0.4s var(--ease), box-shadow 0.4s ease;
 }
 .contact__mail-icon svg {
@@ -45,7 +45,7 @@
   stroke-linecap: round; stroke-linejoin: round;
 }
 .contact__mail-text {
-  min-width: 0; padding-bottom: 7px; border-bottom: 1.5px solid rgba(200, 255, 61, 0.6);
+  min-width: 0; padding-bottom: 7px; border-bottom: 1.5px solid rgba(var(--accent-rgb), 0.6);
   transition: border-color 0.3s ease;
 }
 .contact__mail-arrow {
@@ -57,7 +57,7 @@
 .contact__mail:hover .contact__mail-text { border-color: var(--lime); }
 .contact__mail:hover .contact__mail-icon {
   transform: translateY(-3px) rotate(-4deg);
-  box-shadow: 0 0 0 8px rgba(200, 255, 61, 0.12), 0 18px 30px -16px rgba(200, 255, 61, 0.8);
+  box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0.12), 0 18px 30px -16px rgba(var(--accent-rgb), 0.8);
 }
 .contact__mail:hover .contact__mail-arrow { transform: translate(3px, -3px); }
 .copy-btn {
@@ -67,7 +67,7 @@
   transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
 }
 .copy-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.copy-btn:hover { border-color: var(--lime); color: var(--lime); background: rgba(200, 255, 61, 0.06); }
+.copy-btn:hover { border-color: var(--lime); color: var(--lime); background: rgba(var(--accent-rgb), 0.06); }
 
 .contact__cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); }
 .contact-card {
@@ -75,12 +75,12 @@
   padding: 22px clamp(20px, 1.8vw, 26px) 24px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025);
   transition: background 0.4s ease, border-color 0.4s ease, transform 0.5s var(--ease);
 }
-.contact-card:hover { transform: translateY(-5px); background: rgba(200, 255, 61, 0.07); border-color: rgba(200, 255, 61, 0.4); }
+.contact-card:hover { transform: translateY(-5px); background: rgba(var(--accent-rgb), 0.07); border-color: rgba(var(--accent-rgb), 0.4); }
 .contact-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .contact-card__icon {
   display: inline-grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 14px;
   background: var(--lime); color: var(--ink);
-  box-shadow: 0 14px 26px -18px rgba(200, 255, 61, 0.8);
+  box-shadow: 0 14px 26px -18px rgba(var(--accent-rgb), 0.8);
   transition: transform 0.45s var(--ease), box-shadow 0.4s ease;
 }
 .contact-card__icon svg { width: 22px; height: 22px; fill: currentColor; }
@@ -88,7 +88,7 @@
   fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
 }
 .contact-card:hover .contact-card__icon {
-  transform: translateY(-2px) rotate(-5deg); box-shadow: 0 18px 30px -16px rgba(200, 255, 61, 0.7);
+  transform: translateY(-2px) rotate(-5deg); box-shadow: 0 18px 30px -16px rgba(var(--accent-rgb), 0.7);
 }
 .contact-card__arrow { color: var(--lime); font-size: 1.08rem; line-height: 1; transition: transform 0.4s var(--ease); }
 .contact-card:hover .contact-card__arrow { transform: translate(3px, -3px); }
@@ -147,7 +147,7 @@
   position: relative; overflow: hidden;
   padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px) clamp(26px, 3.4vw, 42px);
   background:
-    radial-gradient(ellipse at 86% 0%, rgba(200, 255, 61, 0.2), transparent 56%),
+    radial-gradient(ellipse at 86% 0%, rgba(var(--accent-rgb), 0.2), transparent 56%),
     linear-gradient(160deg, #121821, #0a0e14 72%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -179,14 +179,14 @@
 .case__main h3:not(:first-child) { margin-top: 30px; }
 .case__main h3 span {
   display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding-inline: 5px; border-radius: 6px;
-  background: rgba(200, 255, 61, 0.12); color: var(--lime); font-size: 0.55rem;
+  background: rgba(var(--accent-rgb), 0.12); color: var(--lime); font-size: 0.55rem;
 }
 .case__main p { font-size: 0.94rem; line-height: 1.74; color: #a9b3c2; }
 .case__main ul { display: flex; flex-direction: column; gap: 12px; }
 .case__main li { position: relative; padding-left: 22px; font-size: 0.92rem; line-height: 1.67; color: #a9b3c2; }
 .case__main li::before {
   content: ''; position: absolute; left: 0; top: 0.64em; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--lime); box-shadow: 0 0 0 4px rgba(200, 255, 61, 0.1);
+  background: var(--lime); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1);
 }
 .case__aside {
   align-self: start; display: flex; flex-direction: column; gap: 20px; padding: 22px;

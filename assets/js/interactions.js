@@ -11,6 +11,43 @@
   const reduceMotion = Boolean(U.reduceMotion);
   const pad2 = U.pad2 || ((n) => String(n).padStart(2, '0'));
 
+  /* ---------- UI compartida: toast + portapapeles ---------- */
+  const toastEl = $('#toast');
+  let toastTimer = null;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove('is-visible'), 2800);
+  }
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) { /* fallback abajo */ }
+    }
+    const area = document.createElement('textarea');
+    const prevFocus = document.activeElement;
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.setAttribute('aria-hidden', 'true');
+    area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+    document.body.appendChild(area);
+    area.focus({ preventScroll: true });
+    area.select();
+    try { area.setSelectionRange(0, text.length); } catch (err) { /* noop */ }
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    area.remove();
+    if (prevFocus && typeof prevFocus.focus === 'function') {
+      try { prevFocus.focus({ preventScroll: true }); } catch (err) { /* noop */ }
+    }
+    return ok;
+  }
+  window.PortfolioUI = { showToast, copyText };
+
   /* ======================================================================
      PIPELINE — 4 etapas interactivas
      ====================================================================== */
@@ -215,13 +252,19 @@
     if (!modal || !dialog || !content || !closeBtn) return;
 
     const projects = DATA.projects || {};
+    const keys = Object.keys(projects);
+    if (!keys.length) return;
     const regions = [$('#main'), $('#siteHeader'), $('.footer'), $('.ticker')].filter(Boolean);
     let lastFocused = null;
+    let currentKey = null;
 
     $$('.project__overlay').forEach((btn) => btn.setAttribute('data-cursor', 'VER CASO'));
 
-    function caseHTML(p) {
-      return `<div class="case">
+    function caseHTML(p, key) {
+      const idx = keys.indexOf(key);
+      const prev = projects[keys[(idx - 1 + keys.length) % keys.length]];
+      const next = projects[keys[(idx + 1) % keys.length]];
+      return `<div class="case" data-case="${key}">
         <header class="case__hero" data-num="${p.num}">
           <div class="case__top mono"><span>CASO ${p.num} / ${p.company}</span><span>${p.year}</span></div>
           <h2 id="modalTitle">${p.title}</h2>
@@ -245,33 +288,86 @@
           </aside>
         </div>
         <div class="case__foot">
-          <button class="btn btn--lime" type="button" data-close-modal><span>Cerrar caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-          <a class="btn btn--ghost" href="#contacto" data-close-modal><span>Hablemos de tu reto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></a>
+          <div class="case__foot-actions">
+            <button class="btn btn--lime" type="button" data-close-modal><span>Cerrar caso</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            <a class="btn btn--ghost" href="#contacto" data-close-modal><span>Hablemos de tu reto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg></a>
+            <button class="btn btn--ghost case__share" type="button" data-share-case>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>
+              <span>Copiar enlace</span>
+            </button>
+          </div>
+          <div class="case__pager" role="group" aria-label="Navegar entre casos de estudio">
+            <button class="case__pager-btn" type="button" data-case-prev aria-label="Caso anterior: ${prev.title}" title="Anterior: ${prev.title}">←</button>
+            <span class="case__pager-count mono" aria-live="polite">${pad2(idx + 1)} / ${pad2(keys.length)}</span>
+            <button class="case__pager-btn" type="button" data-case-next aria-label="Caso siguiente: ${next.title}" title="Siguiente: ${next.title}">→</button>
+          </div>
         </div>
+        <p class="case__hint mono">Usa ← → para cambiar de caso · Esc para cerrar · Enlace directo: #caso-${key}</p>
       </div>`;
     }
 
-    function openModal(key) {
+    function setHash(key, mode) {
+      const hash = '#caso-' + key;
+      if (location.hash === hash) return;
+      const url = location.pathname + location.search + hash;
+      if (mode === 'push') history.pushState({ case: key }, '', url);
+      else history.replaceState({ case: key }, '', url);
+    }
+
+    function openModal(key, opts) {
       const project = projects[key];
       if (!project) return;
-      lastFocused = document.activeElement;
-      content.innerHTML = caseHTML(project);
+      const o = opts || {};
+      const wasOpen = modal.classList.contains('is-open');
+      if (!wasOpen) lastFocused = document.activeElement;
+      currentKey = key;
+      content.innerHTML = caseHTML(project, key);
       content.scrollTop = 0;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('is-locked', 'modal-open');
       regions.forEach((r) => { r.inert = true; });
-      window.setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
+      if (o.pushHistory) setHash(key, 'push');
+      else if (o.replaceHistory) setHash(key, 'replace');
+      if (o.focus !== false) window.setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
     }
 
-    function closeModal(restoreFocus) {
+    function closeModal(restoreFocus, updateHistory) {
       if (!modal.classList.contains('is-open')) return;
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('is-locked', 'modal-open');
       regions.forEach((r) => { r.inert = false; });
+      currentKey = null;
+      if (updateHistory && location.hash.indexOf('#caso-') === 0) {
+        history.replaceState(null, '', location.pathname + location.search + '#proyectos');
+      }
       if (restoreFocus && lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus({ preventScroll: true });
+      }
+    }
+
+    function navigate(delta, focusTarget) {
+      if (!currentKey) return;
+      const idx = keys.indexOf(currentKey);
+      if (idx === -1) return;
+      const nextKey = keys[(idx + delta + keys.length) % keys.length];
+      openModal(nextKey, { replaceHistory: true, focus: false });
+      const target = focusTarget === 'prev'
+        ? $('[data-case-prev]', content)
+        : focusTarget === 'next'
+          ? $('[data-case-next]', content)
+          : closeBtn;
+      if (target) target.focus({ preventScroll: true });
+    }
+
+    function syncFromHash() {
+      const match = location.hash.match(/^#caso-([a-z0-9-]+)$/i);
+      const key = match && projects[match[1]] ? match[1] : null;
+      if (key) {
+        if (currentKey !== key) openModal(key, { focus: true });
+      } else if (modal.classList.contains('is-open')) {
+        closeModal(false, false);
       }
     }
 
@@ -284,19 +380,51 @@
       const opener = e.target.closest('.project__overlay');
       if (opener) {
         e.preventDefault();
-        openModal(opener.dataset.project);
+        openModal(opener.dataset.project, { pushHistory: true, focus: true });
+        return;
+      }
+      if (!modal.classList.contains('is-open')) return;
+      const pager = e.target.closest('[data-case-prev], [data-case-next]');
+      if (pager && modal.contains(pager)) {
+        const isPrev = pager.hasAttribute('data-case-prev');
+        navigate(isPrev ? -1 : 1, isPrev ? 'prev' : 'next');
+        return;
+      }
+      const share = e.target.closest('[data-share-case]');
+      if (share && modal.contains(share)) {
+        const url = new URL(location.href);
+        url.hash = '#caso-' + currentKey;
+        copyText(url.toString()).then((ok) => {
+          showToast(ok ? 'Enlace del caso copiado ✓' : 'Copia el enlace desde la barra de direcciones');
+          const label = $('span', share);
+          if (ok && label) {
+            const original = label.textContent;
+            label.textContent = '¡Copiado!';
+            window.setTimeout(() => { label.textContent = original; }, 2000);
+          }
+        });
         return;
       }
       const closer = e.target.closest('[data-close-modal]');
-      if (closer && modal.classList.contains('is-open')) {
+      if (closer && modal.contains(closer)) {
         const viaLink = closer.tagName === 'A';
-        closeModal(!viaLink);
+        closeModal(!viaLink, !viaLink);
       }
     });
 
     document.addEventListener('keydown', (e) => {
       if (!modal.classList.contains('is-open')) return;
-      if (e.key === 'Escape') { e.preventDefault(); closeModal(true); return; }
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(true, true); return; }
+      if (e.key === 'ArrowLeft' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        navigate(-1, 'prev');
+        return;
+      }
+      if (e.key === 'ArrowRight' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        navigate(1, 'next');
+        return;
+      }
       if (e.key !== 'Tab') return;
       const list = focusables();
       if (!list.length) return;
@@ -311,6 +439,10 @@
         first.focus();
       }
     });
+
+    window.addEventListener('popstate', syncFromHash);
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
   }
 
   /* ======================================================================
@@ -352,39 +484,9 @@
 
   function initCopy() {
     const btn = $('#copyEmail');
-    const toast = $('#toast');
-    if (!btn || !toast) return;
+    if (!btn) return;
     const label = $('span', btn);
-    let toastTimer = null;
     let labelTimer = null;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add('is-visible');
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2800);
-    }
-
-    async function copyText(text) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch (err) { /* fallback abajo */ }
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.top = '-1000px';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      area.remove();
-      return ok;
-    }
 
     btn.addEventListener('click', async () => {
       const email = btn.dataset.copy || 'fabianurteaga1808@gmail.com';

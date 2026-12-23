@@ -7,12 +7,22 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especia
 ## Secciones
 
 - **Inicio**: presentación, cockpit de costos animado y resumen de disponibilidad.
-- **Impacto**: resultados de proyectos reales en minería y costos.
+- **Impacto**: resultados de proyectos reales en minería y costos + mini-demo interactiva de presupuesto vs. real.
 - **Perfil**: foto, enfoque de trabajo y pipeline de análisis.
-- **Proyectos**: cinco casos de estudio en detalle (modal) y bloque con seis repositorios de GitHub.
+- **Proyectos**: cinco casos de estudio en detalle (modal con enlace directo) y bloque con seis repositorios de GitHub con búsqueda y filtros.
 - **Experiencia**: trayectoria profesional en pestañas interactivas.
-- **Stack & formación**: herramientas, formación académica y 17 certificaciones agrupadas por área.
-- **Contacto**: correo, WhatsApp, LinkedIn, GitHub y descarga del CV.
+- **Stack & formación**: herramientas, formación académica y 17 certificaciones agrupadas por área, con búsqueda y filtros.
+- **Contacto**: correo, WhatsApp, LinkedIn, GitHub y acciones rápidas para reclutadores (vista previa del CV, WhatsApp precargado, copiar resumen y descargar vCard).
+
+## Interactividad
+
+- **Tema y acento**: tema automático, claro u oscuro (respeta `prefers-color-scheme`) y acento lima, cielo, coral o ámbar; se guarda en `localStorage` y se aplica antes del primer pintado.
+- **Mini-demo de presupuesto**: tres sliders (presupuesto base, horas extras y control de marcaciones) que recalculan el gasto real y el ahorro estimado en vivo.
+- **Casos de estudio**: modal accesible con enlace directo (`#caso-<clave>`), navegación con `←` / `→` / `Esc`, paginador y botón para compartir el enlace.
+- **Vista previa del CV**: modal con el CV completo en HTML y descarga del `.docx` desde el encabezado, el menú móvil y las acciones rápidas.
+- **Tour guiado**: recorrido de 7 pasos que se inicia en la primera visita, con progreso, teclado (`←` / `→` / `Esc`), foco atrapado y opción de omitirlo (se recuerda en `localStorage`).
+- **Acciones para reclutadores**: WhatsApp con mensaje precargado, resumen copiable al portapapeles y vCard `.vcf` descargable.
+- **Accesibilidad**: roles y estados ARIA, foco visible, foco atrapado en modales, `inert` en el fondo y respeto a `prefers-reduced-motion`.
 
 ## Stack
 
@@ -27,10 +37,10 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especia
 .
 ├── index.html
 └── assets
-    ├── css/        # estilos base, secciones de trabajo y cierre
+    ├── css/        # estilos base, secciones de trabajo, cierre y features
     ├── fonts/      # Space Grotesk, Manrope, JetBrains Mono, Instrument Serif
     ├── img/        # retrato y favicon
-    ├── js/         # datos, interacciones y efectos
+    ├── js/         # datos, interacciones, efectos y features
     └── CV_Fabian_Urteaga_Ramirez_Analista_de_Datos.docx
 ```
 

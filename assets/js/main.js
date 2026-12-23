@@ -70,7 +70,22 @@
     let dots = [];
     let raf = null;
     let visible = true;
+    let dotColor = 'rgb(203, 213, 228)';
+    let accentColor = 'rgb(200, 255, 61)';
     const mouse = { x: -9999, y: -9999, active: false };
+
+    function readColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const base = cs.getPropertyValue('--canvas-rgb').trim() || '203, 213, 228';
+      const accent = cs.getPropertyValue('--accent-rgb').trim() || '200, 255, 61';
+      dotColor = 'rgb(' + base + ')';
+      accentColor = 'rgb(' + accent + ')';
+    }
+    readColors();
+    window.addEventListener('portfolio:themechange', () => {
+      readColors();
+      if (!raf && visible) start();
+    });
 
     function build() {
       const rect = hero.getBoundingClientRect();
@@ -106,7 +121,7 @@
         const radius = 1.05 + m * 2;
         const alpha = 0.11 + Math.max(0, wave) * 0.09 + m * 0.72;
         ctx.globalAlpha = Math.min(1, alpha);
-        ctx.fillStyle = m > 0.04 ? '#c8ff3d' : '#cbd5e4';
+        ctx.fillStyle = m > 0.04 ? accentColor : dotColor;
         ctx.beginPath();
         ctx.arc(ox, oy, radius, 0, Math.PI * 2);
         ctx.fill();
