@@ -29,28 +29,29 @@
       pre.classList.add('is-done');
       document.body.classList.add('is-loaded');
       document.dispatchEvent(new CustomEvent('portfolio:loaded'));
-      window.setTimeout(() => { pre.style.display = 'none'; }, 1050);
+      window.setTimeout(() => { pre.style.display = 'none'; }, 600);
     }
 
     function run() {
+      if (done) return;
       const start = performance.now();
-      const duration = reduceMotion ? 60 : 950;
+      const duration = reduceMotion ? 0 : 240;
       function frame(now) {
         if (done) return;
-        const p = Math.min(1, (now - start) / duration);
+        const p = duration > 0 ? Math.min(1, (now - start) / duration) : 1;
         const eased = 1 - Math.pow(1 - p, 3);
         const value = Math.round(eased * 100);
         if (pct) pct.textContent = value + '%';
         if (bar) bar.style.width = value + '%';
         if (p < 1) raf = requestAnimationFrame(frame);
-        else window.setTimeout(finish, reduceMotion ? 0 : 90);
+        else finish();
       }
       raf = requestAnimationFrame(frame);
     }
 
-    if (document.readyState === 'complete') run();
-    else window.addEventListener('load', run, { once: true });
-    window.setTimeout(finish, 3600);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
+    else run();
+    window.setTimeout(finish, 1200);
   }
 
   function whenLoaded(fn) {
@@ -66,13 +67,19 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let w = 0, h = 0, dpr = 1, spacing = 38;
+    let w = 0, h = 0, dpr = 1, spacing = 44;
     let dots = [];
     let raf = null;
     let visible = true;
     let dotColor = 'rgb(203, 213, 228)';
     let accentColor = 'rgb(200, 255, 61)';
     const mouse = { x: -9999, y: -9999, active: false };
+    const ALPHA_BUCKETS = 5;
+    let buckets = [];
+    let bucketCounts = [];
+    const accentDots = [];
+    const FPS_INTERVAL = 1000 / 30;
+    let lastDraw = -Infinity;
 
     function readColors() {
       const cs = getComputedStyle(document.documentElement);
@@ -91,42 +98,89 @@
       const rect = hero.getBoundingClientRect();
       w = Math.max(1, rect.width);
       h = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      spacing = w < 700 ? 30 : 38;
+      spacing = w < 700 ? 34 : 44;
       const cols = Math.ceil(w / spacing) + 2;
       const rows = Math.ceil(h / spacing) + 2;
       dots = [];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) dots.push({ x: (c - 1) * spacing, y: (r - 1) * spacing });
       }
+      buckets = Array.from({ length: ALPHA_BUCKETS }, () => new Float32Array(dots.length * 3));
+      bucketCounts = new Array(ALPHA_BUCKETS).fill(0);
+      lastDraw = -Infinity;
     }
 
     function draw(time) {
+      raf = null;
+      if (!visible) return;
+      if (time - lastDraw < FPS_INTERVAL) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = time;
       const t = time * 0.001;
       ctx.clearRect(0, 0, w, h);
+      for (let b = 0; b < ALPHA_BUCKETS; b++) bucketCounts[b] = 0;
+      accentDots.length = 0;
+
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i];
         const wave = Math.sin(d.x * 0.006 + t * 0.42 + d.y * 0.004) + Math.cos(d.y * 0.008 - t * 0.3 + d.x * 0.003);
         const ox = d.x + Math.sin(t * 0.28 + d.y * 0.011) * 7;
         const oy = d.y + wave * 7;
-        const dx = ox - mouse.x;
-        const dy = oy - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const m = mouse.active ? Math.max(0, 1 - dist / 155) : 0;
-        const radius = 1.05 + m * 2;
-        const alpha = 0.11 + Math.max(0, wave) * 0.09 + m * 0.72;
-        ctx.globalAlpha = Math.min(1, alpha);
-        ctx.fillStyle = m > 0.04 ? accentColor : dotColor;
+        let m = 0;
+        if (mouse.active) {
+          const dx = ox - mouse.x;
+          const dy = oy - mouse.y;
+          const dist2 = dx * dx + dy * dy;
+          if (dist2 < 24025) m = Math.max(0, 1 - Math.sqrt(dist2) / 155);
+        }
+        if (m > 0.04) {
+          accentDots.push(ox, oy, 1.05 + m * 2, Math.min(1, 0.11 + Math.max(0, wave) * 0.09 + m * 0.72));
+          continue;
+        }
+        const alpha = 0.11 + Math.max(0, wave) * 0.09;
+        let b = Math.floor(((alpha - 0.11) / 0.18) * (ALPHA_BUCKETS - 1));
+        if (b < 0) b = 0; else if (b >= ALPHA_BUCKETS) b = ALPHA_BUCKETS - 1;
+        const arr = buckets[b];
+        const k = bucketCounts[b] * 3;
+        arr[k] = ox; arr[k + 1] = oy; arr[k + 2] = 1.05;
+        bucketCounts[b] += 1;
+      }
+
+      ctx.fillStyle = dotColor;
+      for (let b = 0; b < ALPHA_BUCKETS; b++) {
+        const count = bucketCounts[b];
+        if (!count) continue;
+        const arr = buckets[b];
+        ctx.globalAlpha = 0.11 + (b / (ALPHA_BUCKETS - 1)) * 0.18;
         ctx.beginPath();
-        ctx.arc(ox, oy, radius, 0, Math.PI * 2);
+        for (let j = 0; j < count; j++) {
+          const k = j * 3;
+          const x = arr[k], y = arr[k + 1], r = arr[k + 2];
+          ctx.moveTo(x + r, y);
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
+
+      if (accentDots.length) {
+        ctx.fillStyle = accentColor;
+        for (let j = 0; j < accentDots.length; j += 4) {
+          ctx.globalAlpha = accentDots[j + 3];
+          ctx.beginPath();
+          ctx.arc(accentDots[j], accentDots[j + 1], accentDots[j + 2], 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
       ctx.globalAlpha = 1;
+
       if (!reduceMotion && visible) raf = requestAnimationFrame(draw);
     }
 
@@ -156,10 +210,10 @@
     if (hasIO && !reduceMotion) {
       new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          visible = entry.isIntersecting;
+          visible = entry.isIntersecting && entry.intersectionRatio > 0.05;
           if (visible) start(); else stop();
         });
-      }, { threshold: 0.01 }).observe(hero);
+      }, { threshold: [0, 0.05, 0.25] }).observe(hero);
     }
 
     if (document.fonts && document.fonts.ready) {
@@ -353,43 +407,53 @@
       if (shown) return;
       shown = true;
       document.body.classList.add('has-cursor');
+      cursor.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      rx = mx; ry = my;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       cursor.style.opacity = '1';
       ring.style.opacity = '1';
     }
     function loop() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
-      if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) raf = requestAnimationFrame(loop);
-      else raf = null;
+      const dx = mx - rx;
+      const dy = my - ry;
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        rx += dx * 0.45;
+        ry += dy * 0.45;
+        ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+        raf = requestAnimationFrame(loop);
+      } else {
+        rx = mx; ry = my;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        raf = null;
+      }
     }
 
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
       mx = e.clientX; my = e.clientY;
-      show();
+      if (!shown) show();
       cursor.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
 
-    document.addEventListener('mouseover', (e) => {
-      const target = e.target.closest('[data-cursor], a, button');
-      if (!target) {
-        ring.classList.remove('is-link', 'is-active');
-        if (label) label.textContent = '';
-        return;
-      }
+    let cursorState = null;
+    function setCursorState(state, text) {
+      const value = text || '';
+      const key = state + '|' + value;
+      if (key === cursorState) return;
+      cursorState = key;
+      ring.classList.toggle('is-link', state === 'link');
+      ring.classList.toggle('is-active', state === 'active');
+      if (label && label.textContent !== value) label.textContent = value;
+    }
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType === 'touch') return;
+      const target = e.target.closest ? e.target.closest('[data-cursor], a, button') : null;
+      if (!target) { setCursorState('', ''); return; }
       const text = target.getAttribute('data-cursor');
-      if (text) {
-        ring.classList.add('is-active');
-        ring.classList.remove('is-link');
-        if (label) label.textContent = text;
-      } else {
-        ring.classList.add('is-link');
-        ring.classList.remove('is-active');
-        if (label) label.textContent = '';
-      }
-    });
+      if (text) setCursorState('active', text);
+      else setCursorState('link', '');
+    }, { passive: true });
 
     document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; ring.style.opacity = '0'; });
     document.addEventListener('mouseenter', () => { if (shown) { cursor.style.opacity = '1'; ring.style.opacity = '1'; } });
@@ -399,14 +463,19 @@
   function initMagnetic() {
     if (!finePointer || reduceMotion) return;
     $$('.magnetic').forEach((el) => {
+      let rect = null;
+      el.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        rect = el.getBoundingClientRect();
+      });
       el.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') return;
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.2;
-        const y = (e.clientY - r.top - r.height / 2) * 0.28;
-        el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+        if (!rect) rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => { rect = null; el.style.transform = ''; });
     });
   }
 
@@ -416,18 +485,31 @@
     const visual = $('#heroVisual');
     const cockpit = $('#cockpit');
     if (!visual || !cockpit) return;
+    let rect = null;
+    let px = 0, py = 0;
+    let raf = null;
 
+    function apply() {
+      raf = null;
+      cockpit.style.transform = `rotateY(${(px * 8).toFixed(2)}deg) rotateX(${(-py * 7).toFixed(2)}deg)`;
+    }
+
+    visual.addEventListener('pointerenter', () => {
+      rect = visual.getBoundingClientRect();
+      cockpit.style.transition = 'transform 0.12s linear';
+    });
     visual.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
-      const r = visual.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      cockpit.style.transition = 'transform 0.12s linear';
-      cockpit.style.transform = `rotateY(${(px * 8).toFixed(2)}deg) rotateX(${(-py * 7).toFixed(2)}deg)`;
-    });
+      if (!rect) rect = visual.getBoundingClientRect();
+      px = (e.clientX - rect.left) / rect.width - 0.5;
+      py = (e.clientY - rect.top) / rect.height - 0.5;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
     visual.addEventListener('pointerleave', () => {
-      cockpit.style.transition = 'transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
-      cockpit.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      rect = null;
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      cockpit.style.transition = '';
+      cockpit.style.transform = '';
     });
   }
 

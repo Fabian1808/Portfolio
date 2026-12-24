@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="assets/css/work.css">
   <link rel="stylesheet" href="assets/css/closing.css">
   <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/panel.css">
   <link rel="stylesheet" href="assets/css/lab.css">
   <script type="application/ld+json">
   {
@@ -200,7 +201,7 @@
               <span>Ver casos de estudio</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
             </a>
-            <a href="assets/CV_Fabian_Urteaga_Ramirez_Analista_de_Datos.docx" class="btn btn--ghost btn--lg" download>
+            <a href="CV_Fabian_Urteaga_Ramirez.pdf" class="btn btn--ghost btn--lg" download>
               <span>Descargar CV</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
             </a>
@@ -424,6 +425,37 @@
           </article>
         </div>
 
+        <!-- Panel de operación: OPEX/CAPEX y sobretiempos -->
+        <article class="datapanel" id="datapanel" data-reveal aria-labelledby="panelTitle">
+          <header class="datapanel__head">
+            <div>
+              <p class="eyebrow datapanel__eyebrow"><span>Panel</span> Operación minera</p>
+              <h3 class="datapanel__title" id="panelTitle">Los números, <em class="serif">en contexto.</em></h3>
+            </div>
+            <p class="datapanel__lead">
+              Dos vistas para leer la operación: ejecución OPEX/CAPEX y control de sobretiempos.
+              Series ilustrativas etiquetadas; las cifras verificadas están en los casos y en los repositorios.
+            </p>
+          </header>
+          <div class="datapanel__tabs" role="tablist" aria-label="Vistas del panel de operación">
+            <button type="button" class="datapanel__tab" role="tab" id="dp-tab-opex" aria-controls="panelStage" aria-selected="true" data-panel-tab="opex">OPEX / CAPEX</button>
+            <button type="button" class="datapanel__tab" role="tab" id="dp-tab-sobretiempos" aria-controls="panelStage" aria-selected="false" tabindex="-1" data-panel-tab="sobretiempos">Sobretiempos</button>
+          </div>
+          <div class="datapanel__kpis" id="panelKpis"></div>
+          <div class="datapanel__stage" id="panelStage" role="tabpanel" aria-labelledby="dp-tab-opex">
+            <div class="datapanel__chartwrap">
+              <div class="datapanel__charthead" id="panelChartHead"></div>
+              <div class="datapanel__chart" id="panelChart"></div>
+              <div class="datapanel__tip" id="panelTip" aria-hidden="true"></div>
+            </div>
+            <aside class="datapanel__side">
+              <p class="datapanel__reading" id="panelReading"></p>
+              <div class="datapanel__meta" id="panelMeta"></div>
+            </aside>
+          </div>
+          <p class="datapanel__note mono">Series mensuales y distribuciones ilustrativas, construidas a partir de las cifras publicadas. No son datos reales ni proyecciones y no exponen datos sensibles de la operación.</p>
+        </article>
+
         <!-- Mini-demo: presupuesto vs. real -->
         <div class="budget-demo" id="demo" data-reveal aria-labelledby="demoTitle">
           <div class="budget-demo__intro">
@@ -516,7 +548,7 @@
             </h2>
           </div>
           <p class="section-head__lead" data-reveal style="--delay:.1s">
-            Ingeniero Industrial (décimo superior, UTP) con especialización en Analítica de Datos (ESAN)
+            Ingeniero Industrial (décimo superior, UTP) con diplomado en Analítica de Datos (ESAN)
             y dos años y medio conectando operaciones, finanzas y datos en minería y servicios.
           </p>
         </div>
@@ -541,7 +573,7 @@
               <div><dt class="mono">Base</dt><dd>Lima, Perú</dd></div>
               <div><dt class="mono">Disponibilidad</dt><dd>Campamento minero · 8×6, 4×3, 14×7 u otros sistemas · Remoto</dd></div>
               <div><dt class="mono">Idiomas</dt><dd>Español nativo · Inglés avanzado</dd></div>
-              <div><dt class="mono">Formación</dt><dd>Ing. Industrial · Especialización en Analítica de Datos</dd></div>
+              <div><dt class="mono">Formación</dt><dd>Ing. Industrial · Diplomado en Analítica de Datos</dd></div>
             </dl>
           </aside>
 
@@ -795,13 +827,13 @@
               <h3 class="gh__title">Proyectos en <em class="serif">GitHub.</em></h3>
             </div>
             <div class="gh__intro">
-              <p>Seis proyectos de portafolio con datos públicos o sintéticos, documentados y reproducibles. Explora el código, los notebooks y los tableros.</p>
+              <p>Cuatro proyectos de portafolio con datos públicos o sintéticos, documentados, probados y reproducibles. Cada tarjeta enlaza al repositorio, a las capturas y a los resultados verificados.</p>
               <a class="btn btn--lime btn--sm magnetic" href="https://github.com/Fabian1808" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.96.13 2.87.39 2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
                 <span>Ver perfil en GitHub</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
-              </div>
+            </div>
           </div>
 
           <div class="filter-bar filter-bar--dark" data-filter="repos" data-reveal>
@@ -816,78 +848,78 @@
               <button type="button" class="filter-chip" data-filter-value="sql" aria-pressed="false">SQL</button>
               <button type="button" class="filter-chip" data-filter-value="power-bi" aria-pressed="false">Power BI</button>
               <button type="button" class="filter-chip" data-filter-value="finanzas" aria-pressed="false">Finanzas</button>
-              <button type="button" class="filter-chip" data-filter-value="tiempo-real" aria-pressed="false">Tiempo real</button>
+              <button type="button" class="filter-chip" data-filter-value="forecast" aria-pressed="false">Forecast</button>
             </div>
-            <p class="filter-count mono" id="repoCount" role="status" aria-live="polite">6 de 6 repositorios</p>
+            <p class="filter-count mono" id="repoCount" role="status" aria-live="polite">4 de 4 repositorios</p>
           </div>
           <p class="filter-empty" id="repoEmpty" hidden>No encontré repositorios con ese criterio. <button type="button" class="filter-clear" data-filter-clear>Limpiar filtros</button></p>
 
           <div class="gh-grid">
-            <a class="repo" href="https://github.com/Fabian1808/mining-cost-control" target="_blank" rel="noopener" data-repo-tags="python duckdb streamlit plotly costos forecast" data-cursor="ABRIR REPO">
+            <a class="repo" href="https://github.com/Fabian1808/mining-cost-control" target="_blank" rel="noopener" data-repo-tags="python sql duckdb streamlit plotly costos forecast finanzas" data-cursor="ABRIR REPO">
+              <div class="repo__thumb"><img src="assets/img/repos/mining-cost-control.jpg" alt="Captura del Resumen Ejecutivo del dashboard de mining-cost-control" width="1296" height="841" loading="lazy" decoding="async"></div>
               <div class="repo__top">
-                <span class="repo__cat mono">Costos · Forecast</span>
+                <span class="repo__cat mono">Costos mineros · Streamlit</span>
                 <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
               </div>
               <h4 class="repo__name">mining-cost-control</h4>
-              <p class="repo__desc">Control de costos, presupuestos y forecast para una mina subterránea ficticia: OPEX/CAPEX, costos unitarios, contratistas y evaluación económica.</p>
+              <p class="repo__desc">Simulación end-to-end de costos de una mina ficticia: presupuesto OPEX/CAPEX, forecast con backtesting, costos unitarios y contratistas en 10 páginas Streamlit. Datos 100 % sintéticos.</p>
+              <p class="repo__evidence mono">43 tests · CI · capturas reales</p>
               <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">DuckDB</span><span class="chip chip--dark">Streamlit</span><span class="chip chip--dark">Plotly</span></div>
               <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
             </a>
 
             <a class="repo" href="https://github.com/Fabian1808/Maintenance-planning-control-tower" target="_blank" rel="noopener" data-repo-tags="power-bi sql python sap mantenimiento planeacion" data-cursor="ABRIR REPO">
+              <div class="repo__thumb"><img src="assets/img/repos/maintenance-control-tower.png" alt="Gráfico Pareto de fallas correctivas por equipo del proyecto Maintenance-planning-control-tower" width="1630" height="737" loading="lazy" decoding="async"></div>
               <div class="repo__top">
                 <span class="repo__cat mono">Mantenimiento · SAP PM</span>
                 <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
               </div>
               <h4 class="repo__name">Maintenance-planning-control-tower</h4>
-              <p class="repo__desc">Torre de control de planificación de mantenimiento inspirada en SAP PM: del aviso a la orden, del backlog a la parada mayor. KPIs de confiabilidad y tablero Power BI de 6 páginas.</p>
+              <p class="repo__desc">Torre de control de planificación de mantenimiento inspirada en SAP PM: KPIs de confiabilidad, backlog, parada mayor y tablero Power BI de 6 páginas y 69 visuales. Datos sintéticos.</p>
+              <p class="repo__evidence mono">6 tests · 42 controles SQL · CI</p>
               <div class="repo__tags"><span class="chip chip--dark">Power BI</span><span class="chip chip--dark">SQL</span><span class="chip chip--dark">Python</span><span class="chip chip--dark">SAP PM</span></div>
               <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
             </a>
 
-            <a class="repo" href="https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC" target="_blank" rel="noopener" data-repo-tags="python duckdb xbrl finanzas" data-cursor="ABRIR REPO">
+            <a class="repo" href="https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC" target="_blank" rel="noopener" data-repo-tags="python sql duckdb xbrl finanzas" data-cursor="ABRIR REPO">
+              <div class="repo__thumb"><img src="assets/img/repos/sec-xbrl.png" alt="Vista previa con gráficos de crecimiento, margen y beneficio por sector del análisis financiero de la SEC" width="1614" height="898" loading="lazy" decoding="async"></div>
               <div class="repo__top">
                 <span class="repo__cat mono">Finanzas · XBRL</span>
                 <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
               </div>
               <h4 class="repo__name">Analisis_Financiero_Integral_SEC</h4>
-              <p class="repo__desc">Estados financieros XBRL de la SEC (2025Q1–2026Q3): 25.8 millones de hechos contables en DuckDB para medir crecimiento, rentabilidad y riesgo.</p>
+              <p class="repo__desc">Estados financieros XBRL de la SEC (2025Q1–2026Q3): 46.484 presentaciones, 7.713 empresas y 25,8 millones de hechos contables en DuckDB para analizar crecimiento, rentabilidad y riesgo.</p>
+              <p class="repo__evidence mono">65 celdas · notebook ejecutado · CI</p>
               <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">DuckDB</span><span class="chip chip--dark">XBRL</span><span class="chip chip--dark">Finanzas</span></div>
               <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
             </a>
 
-            <a class="repo" href="https://github.com/Fabian1808/SLA_anomalias_y_forecast" target="_blank" rel="noopener" data-repo-tags="python pandas sla forecast anomalias" data-cursor="ABRIR REPO">
+            <a class="repo" href="https://github.com/Fabian1808/SLA_anomalias_y_forecast" target="_blank" rel="noopener" data-repo-tags="python sql pandas sla forecast anomalias" data-cursor="ABRIR REPO">
+              <div class="repo__thumb"><img src="assets/img/repos/sla-tendencia.png" alt="Gráfico de tendencia semanal del incumplimiento de SLA del proyecto SLA_anomalias_y_forecast" width="1309" height="869" loading="lazy" decoding="async"></div>
               <div class="repo__top">
                 <span class="repo__cat mono">SLA · Series de tiempo</span>
                 <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
               </div>
               <h4 class="repo__name">SLA_anomalias_y_forecast</h4>
-              <p class="repo__desc">Análisis de 2,330 tickets de soporte técnico (2023): ¿se cumple el SLA, está empeorando, dónde falla y qué esperar en las próximas 8 semanas?</p>
+              <p class="repo__desc">Análisis de 2.330 tickets de soporte (2023) sobre un dataset público de un reto de visualización: 33,6 % incumple el SLA, tendencia significativa al alza y proyección a 8 semanas con backtesting.</p>
+              <p class="repo__evidence mono">21 celdas · 0 errores · CI</p>
               <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">pandas</span><span class="chip chip--dark">SLA</span><span class="chip chip--dark">Forecast</span></div>
               <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
             </a>
+          </div>
 
-            <a class="repo" href="https://github.com/Fabian1808/IA-BA-Assistant" target="_blank" rel="noopener" data-repo-tags="python fastapi streamlit polars ia business analyst" data-cursor="ABRIR REPO">
-              <div class="repo__top">
-                <span class="repo__cat mono">IA · Business Analyst</span>
-                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-              </div>
-              <h4 class="repo__name">IA-BA-Assistant</h4>
-              <p class="repo__desc">Asistente de business analyst con IA: ETL automático sobre CSV o Excel, análisis interactivo y aprendizaje continuo (RLHF).</p>
-              <div class="repo__tags"><span class="chip chip--dark">Python</span><span class="chip chip--dark">FastAPI</span><span class="chip chip--dark">Streamlit</span><span class="chip chip--dark">Polars</span></div>
-              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
-            </a>
-
-            <a class="repo" href="https://github.com/Fabian1808/LiveMap" target="_blank" rel="noopener" data-repo-tags="javascript gis postgis react tiempo-real" data-cursor="ABRIR REPO">
-              <div class="repo__top">
-                <span class="repo__cat mono">GIS · Tiempo real</span>
-                <span class="repo__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-              </div>
-              <h4 class="repo__name">LiveMap</h4>
-              <p class="repo__desc">Gestión de servicios de campo con GIS, monitoreo en tiempo real y administración de técnicos: dashboard operativo, demos en vivo y backend geoespacial.</p>
-              <div class="repo__tags"><span class="chip chip--dark">JavaScript</span><span class="chip chip--dark">GIS</span><span class="chip chip--dark">PostGIS</span><span class="chip chip--dark">React</span></div>
-              <span class="repo__cta mono">Ver repositorio <span aria-hidden="true">→</span></span>
-            </a>
+          <div class="gh-extra" data-reveal>
+            <p class="gh-extra__label mono">Prototipos en evolución · fuera de la selección principal</p>
+            <div class="gh-extra__grid">
+              <a class="gh-extra__item" href="https://github.com/Fabian1808/IA-BA-Assistant" target="_blank" rel="noopener">
+                <span class="gh-extra__name">IA-BA-Assistant</span>
+                <span class="gh-extra__desc">Asistente ETL determinista con FastAPI, Streamlit y Polars; sin LLM ni RAG. Tests locales y CI.</span>
+              </a>
+              <a class="gh-extra__item" href="https://github.com/Fabian1808/LiveMap" target="_blank" rel="noopener">
+                <span class="gh-extra__name">LiveMap</span>
+                <span class="gh-extra__desc">Prototipo GIS de rastreo GPS con FastAPI, WebSocket y JWT; variante PostGIS y app móvil sin validar.</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -1021,7 +1053,7 @@
             <h3>Power Platform</h3>
             <p>Automatizar lo repetitivo y usar IA con criterio y revisión.</p>
             <div class="chip-row">
-              <span class="chip chip--light">Power Apps</span><span class="chip chip--light">Power Automate</span><span class="chip chip--light">AppSheet</span><span class="chip chip--light">Dataverse</span><span class="chip chip--light">LLMs &amp; agentes</span><span class="chip chip--light">VBA</span>
+              <span class="chip chip--light">Power Apps</span><span class="chip chip--light">Power Automate</span><span class="chip chip--light">AppSheet</span><span class="chip chip--light">Dataverse</span><span class="chip chip--light">Asistentes de IA</span><span class="chip chip--light">VBA</span>
             </div>
           </article>
         </div>
@@ -1039,7 +1071,7 @@
               </div>
               <div class="edu-row">
                 <span class="edu-badge edu-badge--lime">ESAN</span>
-                <div><strong>Especialización en Analítica de Datos</strong><small>ESAN Graduate School of Business</small></div>
+                <div><strong>Diplomado en Analítica de Datos</strong><small>ESAN Graduate School of Business</small></div>
               </div>
             </div>
           </div>
@@ -1220,7 +1252,7 @@
               <strong>github.com/Fabian1808</strong>
             </div>
           </a>
-          <a class="contact-card" href="assets/CV_Fabian_Urteaga_Ramirez_Analista_de_Datos.docx" download data-reveal style="--delay:.18s">
+          <a class="contact-card" href="CV_Fabian_Urteaga_Ramirez.pdf" download data-reveal style="--delay:.18s">
             <div class="contact-card__top">
               <span class="contact-card__icon contact-card__icon--stroke" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 3.5v11.5m0 0 4.2-4.2M12 15l-4.2-4.2M4.5 19.5h15"/></svg>
@@ -1311,6 +1343,7 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/interactions.js"></script>
   <script src="assets/js/features.js"></script>
+  <script src="assets/js/panel.js"></script>
   <script src="assets/js/lab.js"></script>
   <script src="assets/js/explore.js"></script>
   <script src="assets/js/saved.js"></script>

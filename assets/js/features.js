@@ -185,7 +185,8 @@
   /* ======================================================================
      3. VISTA PREVIA DEL CV — modal accesible
      ====================================================================== */
-  const CV_URL = 'assets/CV_Fabian_Urteaga_Ramirez_Analista_de_Datos.docx';
+  const CV_URL = 'assets/CV_Fabian_Urteaga_Ramirez.docx';
+  const CV_PDF = 'CV_Fabian_Urteaga_Ramirez.pdf';
 
   function cvHTML() {
     return `
@@ -197,17 +198,23 @@
             <p class="cv-sheet__role">Analista de Datos · Control de Costos y Presupuestos · Business Intelligence</p>
             <p class="cv-sheet__contact mono">Lima, Perú · +51 945 497 604 · fabianurteaga1808@gmail.com</p>
           </div>
-          <a class="btn btn--lime btn--sm" href="${CV_URL}" download>
-            <span>Descargar .docx</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          </a>
+          <div class="cv-sheet__actions">
+            <a class="btn btn--lime btn--sm" href="${CV_PDF}" download>
+              <span>Descargar PDF</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--sm" href="${CV_URL}" download>
+              <span>Descargar .docx</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+            </a>
+          </div>
         </header>
-        <p class="cv-sheet__note">Vista previa web del currículum. Descarga el archivo Word para la versión completa con el mismo contenido.</p>
+        <p class="cv-sheet__note">Vista previa web del currículum. Descarga el PDF o el archivo Word para la versión completa.</p>
 
         <div class="cv-grid">
           <section class="cv-block cv-block--wide">
             <h3 class="mono">Perfil profesional</h3>
-            <p>Ingeniero Industrial titulado (décimo superior, UTP), especializado en Analítica de Datos (ESAN), con 2.5 años de experiencia en análisis de datos, Business Intelligence y control de gestión en minería (Nexa Resources) y operaciones (OCA Global, Dominion). Integro, depuro y modelo datos con SQL, Python y Power Query, construyo dashboards en Power BI y automatizo reportes con Power Automate. Analizo desviaciones frente a lo presupuestado, costos unitarios y productividad con datos de SAP, y cuento con experiencia en indicadores HSE.</p>
+            <p>Ingeniero Industrial titulado (décimo superior, UTP), con diplomado en Analítica de Datos (ESAN) y 2.5 años de experiencia en análisis de datos, Business Intelligence y control de gestión en minería (Nexa Resources) y operaciones (OCA Global, Dominion). Integro, depuro y modelo datos con SQL, Python y Power Query, construyo dashboards en Power BI y automatizo reportes con Power Automate. Analizo desviaciones frente a lo presupuestado, costos unitarios y productividad con datos de SAP, y cuento con experiencia en indicadores HSE.</p>
             <p class="cv-sheet__highlight"><strong>Resultado en Nexa:</strong> dashboards que sustentaron un plan de 16% de reducción de costos y S/ 3 a 4.5 millones de ahorro estimado. Disponibilidad para campamento minero (8×6, 4×3, 14×7 u otros sistemas) o remoto.</p>
           </section>
 
@@ -216,9 +223,9 @@
             <ul class="cv-list">
               <li><strong>Ingeniería y gobernanza de datos:</strong> ETL con SQL (Azure SQL, BigQuery), Python (pandas, numpy) y Power Query; calidad, trazabilidad y auditoría de bases.</li>
               <li><strong>Business Intelligence:</strong> Power BI (modelado, DAX, dashboards), Power Pivot, cubos de datos, Looker Studio y Excel avanzado.</li>
-              <li><strong>Análisis de desempeño:</strong> real vs. presupuesto, tendencias, causas de desviación, conciliación de registros, forecast mensual y modelos estadísticos con Python.</li>
+              <li><strong>Análisis de desempeño:</strong> real vs. presupuesto, tendencias, causas de desviación, conciliación de registros, forecast mensual y modelos estadísticos y de pronóstico con Python.</li>
               <li><strong>ERP, costos y presupuesto:</strong> SAP FICO, FM y PS (OC y HES), costos unitarios, OPEX/CAPEX, inventarios y valorización de contratistas.</li>
-              <li><strong>Automatización:</strong> Power Automate, Power Apps, Dataverse, AppSheet, VBA y LLMs con revisión humana.</li>
+              <li><strong>Automatización:</strong> Power Automate, Power Apps, Dataverse, AppSheet y VBA; asistentes de IA como apoyo en análisis, SQL y DAX, con validación de resultados.</li>
               <li><strong>HSE y operación:</strong> consolidación y seguimiento de indicadores HSE, inspecciones en campo y presentación de resultados a comités.</li>
             </ul>
           </section>
@@ -231,6 +238,16 @@
               <li>Reportes de control de costos reducidos de 4 horas a 20 minutos.</li>
               <li>Más de S/ 150,000 evitados al validar costos y valorizaciones en salidas de almacén.</li>
               <li>ETL en Python de 2 bases Access con más de 2 millones de filas y seguimiento en línea en Power BI.</li>
+            </ul>
+          </section>
+
+          <section class="cv-block cv-block--full">
+            <h3 class="mono">Proyectos verificados en GitHub</h3>
+            <ul class="cv-list cv-list--check">
+              <li><strong>mining-cost-control:</strong> simulación end-to-end de costos mineros con datos sintéticos (presupuesto OPEX/CAPEX, forecast con backtesting, costos unitarios y contratistas); 10 páginas Streamlit, 43 tests y CI.</li>
+              <li><strong>Maintenance-planning-control-tower:</strong> torre de control de mantenimiento inspirada en SAP PM con KPIs de confiabilidad, backlog, parada mayor y tablero Power BI de 6 páginas; SQLite/SQL, 42 controles de calidad, 6 tests y CI.</li>
+              <li><strong>Analisis_Financiero_Integral_SEC:</strong> 25,8 millones de hechos XBRL de la SEC (2025Q1–2026Q3) en DuckDB para analizar crecimiento, rentabilidad y riesgo; notebook ejecutado y tests de integridad.</li>
+              <li><strong>SLA_anomalias_y_forecast:</strong> diagnóstico de SLA sobre 2.330 tickets con detección de anomalías y proyección a 8 semanas con backtesting; notebook ejecutado sin errores (21 celdas) y CI.</li>
             </ul>
           </section>
 
@@ -299,7 +316,7 @@
             <h3 class="mono">Formación académica</h3>
             <ul class="cv-list">
               <li><strong>Universidad Tecnológica del Perú (UTP):</strong> Titulado en Ingeniería Industrial, décimo superior.</li>
-              <li><strong>ESAN Graduate School of Business:</strong> Especialización en Analítica de Datos.</li>
+              <li><strong>ESAN Graduate School of Business:</strong> Diplomado en Analítica de Datos.</li>
               <li><strong>Certificaciones destacadas:</strong> Power BI Avanzado (IBM), SQL Avanzado (HackerRank), Python Avanzado (freeCodeCamp), Data Analytics (DataCamp), Excel Avanzado (Udemy).</li>
             </ul>
           </section>
@@ -307,7 +324,7 @@
           <section class="cv-block">
             <h3 class="mono">Herramientas e idiomas</h3>
             <ul class="cv-list">
-              <li><strong>Herramientas:</strong> Power BI (DAX), SQL, Python (pandas, numpy), DuckDB, Power Query, Power Automate, Excel avanzado y VBA, SAP (FICO, FM, PS; OC y HES), sistemas de almacén, Looker Studio, Power Apps, AppSheet y Access.</li>
+              <li><strong>Herramientas:</strong> Power BI (DAX), SQL, Python (pandas, numpy, Polars), DuckDB, Power Query, Power Automate, Excel avanzado y VBA, SAP (FICO, FM, PS; OC y HES), sistemas de almacén, Looker Studio, Power Apps, AppSheet y Access.</li>
               <li><strong>Idiomas:</strong> español (nativo), inglés (avanzado).</li>
             </ul>
           </section>
@@ -316,7 +333,8 @@
         <footer class="cv-sheet__foot">
           <p class="mono">Portafolio: fabian1808.github.io/Portfolio/ · LinkedIn: /in/fabian-urteaga-ramirez-454750252</p>
           <div class="cv-sheet__foot-actions">
-            <a class="btn btn--lime btn--sm" href="${CV_URL}" download><span>Descargar CV (.docx)</span></a>
+            <a class="btn btn--lime btn--sm" href="${CV_PDF}" download><span>Descargar CV (PDF)</span></a>
+            <a class="btn btn--ghost btn--sm" href="${CV_URL}" download><span>Descargar CV (.docx)</span></a>
             <a class="btn btn--ghost btn--sm" href="mailto:fabianurteaga1808@gmail.com?subject=Oportunidad%20laboral%20%E2%80%94%20Fabian%20Urteaga"><span>Escribir correo</span></a>
           </div>
         </footer>
@@ -588,9 +606,10 @@
      ====================================================================== */
   const RECRUITER_SUMMARY = [
     'Fabian Urteaga Ramírez — Analista de Datos · Control de Costos y Presupuestos · Business Intelligence',
-    'Ingeniero Industrial (UTP, décimo superior) con especialización en Analítica de Datos (ESAN) y 2.5 años de experiencia en minería, operaciones y control de gestión.',
+    'Ingeniero Industrial (UTP, décimo superior) con diplomado en Analítica de Datos (ESAN) y 2.5 años de experiencia en minería, operaciones y control de gestión.',
     'Actualmente en Nexa Resources: dashboards de Power BI y Power Pivot, control presupuestal (base S/ 10 M y US$ 7 M), reconciliación de +180,000 marcaciones (S/ 250,000 evitados en 2026), reportes de costos de 4 h a 20 min y plan que sustentó −16% de costos (S/ 3–4.5 M de ahorro estimado).',
-    'Stack: Power BI (DAX), SQL, Python (pandas, numpy), Power Query, Power Apps, Power Automate, SAP FICO/FM/PS, Excel + VBA.',
+    'Stack: Power BI (DAX), SQL, Python (pandas, numpy, Polars), DuckDB, Power Query, Power Apps, Power Automate, SAP FICO/FM/PS, Excel + VBA.',
+    'Repositorios verificados en GitHub: mining-cost-control (43 tests), Maintenance-planning-control-tower (6 tests, 42 controles SQL), Analisis_Financiero_Integral_SEC (notebook ejecutado) y SLA_anomalias_y_forecast (21 celdas, 0 errores).',
     'Disponibilidad: campamento minero (8×6, 4×3, 14×7 u otros sistemas) o remoto.',
     'Contacto: fabianurteaga1808@gmail.com · +51 945 497 604 · LinkedIn: https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252 · Portafolio: https://fabian1808.github.io/Portfolio/'
   ].join('\n');
@@ -696,7 +715,7 @@
         target: '#github .gh__head',
         fallback: '#proyectos',
         title: 'Repositorios y certificaciones',
-        text: 'Aquí tienes seis repositorios de GitHub con búsqueda y filtros por tema. Más abajo, en Stack, puedes filtrar mis 17 certificaciones por área o emisor.'
+        text: 'Aquí tienes cuatro repositorios verificados con búsqueda y filtros por tema, además de dos prototipos en evolución. Más abajo, en Stack, puedes filtrar mis 17 certificaciones por área o emisor.'
       },
       {
         target: '#contacto .quick-actions',
@@ -906,21 +925,6 @@
     tour.addEventListener('touchmove', preventScroll, { passive: false });
 
     if (startBtn) startBtn.addEventListener('click', () => start());
-
-    const whenLoaded = U.whenLoaded || ((fn) => {
-      if (document.body.classList.contains('is-loaded')) fn();
-      else document.addEventListener('portfolio:loaded', fn, { once: true });
-    });
-
-    if (store.get('portfolio-tour-v1', '') !== 'done') {
-      whenLoaded(() => {
-        window.setTimeout(() => {
-          if (active || store.get('portfolio-tour-v1', '') === 'done') return;
-          if (document.querySelector('.modal.is-open') || location.hash.indexOf('#caso-') === 0) return;
-          start();
-        }, 1100);
-      });
-    }
   }
 
   /* ---------- Init ---------- */

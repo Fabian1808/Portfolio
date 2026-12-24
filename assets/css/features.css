@@ -33,10 +33,9 @@ html[data-accent="amber"] {
 .appearance-panel {
   position: fixed; top: 76px; right: var(--gutter); z-index: 1350;
   width: min(286px, calc(100vw - 24px)); padding: 18px;
-  border-radius: 20px; background: rgba(12, 16, 23, 0.96); color: var(--paper);
+  border-radius: 20px; background: rgba(12, 16, 23, 0.98); color: var(--paper);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.85);
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
 .appearance-panel__title { margin: 0 0 10px; color: #9aa6b8; font-size: 0.56rem; letter-spacing: 0.1em; }
 .appearance-panel__title:not(:first-child) { margin-top: 18px; }
@@ -229,6 +228,7 @@ html[data-accent="amber"] {
   display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px;
   padding-right: 48px; padding-bottom: 22px; border-bottom: 1.5px solid var(--ink);
 }
+.cv-sheet__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .cv-sheet__kicker { margin: 0 0 10px; color: #5f6774; font-size: 0.56rem; }
 .cv-sheet h2 {
   font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.4rem);
@@ -411,8 +411,8 @@ html[data-theme="light"] .tour :focus-visible { outline-color: var(--lime); }
 html[data-theme="light"] .cv-modal :focus-visible,
 html[data-theme="light"] .appearance-panel :focus-visible { outline-color: var(--ink); }
 html[data-theme="light"] .cursor { background: var(--ink); }
-html[data-theme="light"] body.has-cursor .cursor-ring { border-color: rgba(10, 13, 18, 0.4); }
-html[data-theme="light"] body.has-cursor .cursor-ring.is-link { border-color: var(--lime-ink); background: rgba(var(--accent-rgb), 0.3); }
+html[data-theme="light"] body.has-cursor .cursor-ring::before { border-color: rgba(10, 13, 18, 0.4); }
+html[data-theme="light"] body.has-cursor .cursor-ring.is-link::before { border-color: var(--lime-ink); background: rgba(var(--accent-rgb), 0.3); }
 html[data-theme="light"] .section--paper :focus-visible { outline-color: var(--ink); }
 
 /* Preloader */
@@ -424,10 +424,8 @@ html[data-theme="light"] .preloader__tag { color: #5f6774; }
 
 /* Header y menú móvil */
 html[data-theme="light"] .site-header.is-scrolled {
-  background: rgba(244, 242, 236, 0.86);
+  background: rgba(244, 242, 236, 0.95);
   border-color: rgba(10, 13, 18, 0.1);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
 }
 html[data-theme="light"] .brand__text { color: var(--ink); }
 html[data-theme="light"] .brand__text small { color: #5f6774; }

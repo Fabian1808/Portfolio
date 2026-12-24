@@ -58,7 +58,14 @@
     'Disponible para oportunidades':'Available for opportunities','Lima, Perú':'Lima, Peru',
     'Integrar':'Integrate','Modelar':'Model','Analizar':'Analyze','Decidir':'Decide',
     'Presupuesto':'Budget','Horas → minutos':'Hours → minutes','Automatizado':'Automated',
-    'Tiempo real':'Real time','Minería':'Mining','Herramientas y formación':'Tools and education'
+    'Tiempo real':'Real time','Minería':'Mining','Herramientas y formación':'Tools and education',
+    'Panel de operación':'Operations panel','Operación minera':'Mining operations',
+    'Los números, en contexto.':'Numbers in context.','Sobretiempos':'Overtime',
+    'Vistas del panel de operación':'Operations panel views',
+    'Dos vistas para leer la operación: ejecución OPEX/CAPEX y control de sobretiempos. Series ilustrativas; las cifras verificadas están en los casos y en los repositorios.':'Two views to read the operation: OPEX/CAPEX execution and overtime control. Labeled illustrative series; verified figures are in the case studies and repositories.',
+    'Diplomado en Analítica de Datos':'Diploma in Data Analytics','Asistentes de IA':'AI assistants',
+    'Ing. Industrial · Diplomado en Analítica de Datos':'Industrial Engineer · Diploma in Data Analytics',
+    'OPEX / CAPEX':'OPEX / CAPEX'
   };
   const button = document.createElement('button');
   button.type = 'button';

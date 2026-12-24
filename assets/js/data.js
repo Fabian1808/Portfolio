@@ -1,6 +1,8 @@
 /* ==========================================================================
    DATOS DEL PORTAFOLIO — Fabian Urteaga Ramírez
-   Contenido basado en el CV. Sin métricas ni herramientas inventadas.
+   Contenido basado en el CV. Las cifras de impacto son las publicadas en los
+   casos; las series del panel de operación son escenarios ilustrativos
+   etiquetados como tales en pantalla.
    ========================================================================== */
 window.PORTFOLIO_DATA = {
 
@@ -224,6 +226,31 @@ window.PORTFOLIO_DATA = {
       context: 'Sistema Central de Contratos (Nexa) · OperationSmart (OCA Global)',
       tools: ['Power Apps', 'AppSheet', 'Dataverse', 'Modelado de datos'],
       quote: 'La mejor app empieza por un buen modelo de datos.'
+    }
+  },
+
+  /* Panel de operación: dos vistas con series ilustrativas etiquetadas en pantalla.
+     Las cifras reales publicadas son las de los casos y tarjetas de impacto. */
+  panel: {
+    months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+    opexCapex: {
+      opex: {
+        unit: 'S/ M',
+        budget: [0.82, 0.80, 0.85, 0.83, 0.85, 0.84, 0.83, 0.84, 0.83, 0.85, 0.82, 0.84],
+        real: [0.82, 0.78, 0.80, 0.76, 0.74, 0.70, 0.67, 0.66, 0.63, 0.62, 0.61, 0.61]
+      },
+      capex: {
+        unit: 'US$ M',
+        budget: [0.60, 0.55, 0.62, 0.58, 0.60, 0.57, 0.55, 0.58, 0.60, 0.62, 0.58, 0.55],
+        real: [0.60, 0.54, 0.60, 0.55, 0.56, 0.52, 0.50, 0.52, 0.53, 0.54, 0.50, 0.48]
+      }
+    },
+    overtime: {
+      rows: [
+        { turno: 'Turno 1', solicitadas: 59800, validadas: 57300 },
+        { turno: 'Turno 2', solicitadas: 61200, validadas: 58900 },
+        { turno: 'Turno 3', solicitadas: 59000, validadas: 56600 }
+      ]
     }
   }
 };

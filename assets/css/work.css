@@ -394,7 +394,7 @@
 .gh__intro .btn svg { width: 16px; height: 16px; }
 .gh__intro .btn svg:first-child { fill: currentColor; stroke: none; }
 
-.gh-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gh-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .repo {
   position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0;
   padding: clamp(18px, 2vw, 24px); border-radius: 22px;
@@ -408,6 +408,12 @@
   box-shadow: 0 30px 50px -34px rgba(0, 0, 0, 0.85);
 }
 .repo:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.repo__thumb {
+  overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 2px;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #f4f6f9;
+}
+.repo__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .repo__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .repo__cat { color: #8f9bae; font-size: 0.53rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .repo__arrow {
@@ -422,6 +428,10 @@
   line-height: 1.16; letter-spacing: -0.03em; color: var(--paper); overflow-wrap: anywhere;
 }
 .repo__desc { flex: 1; font-size: 0.85rem; line-height: 1.62; color: #9ea9ba; }
+.repo__evidence {
+  margin: -4px 0 0; color: var(--lime); font-size: 0.53rem; line-height: 1.5;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
 .repo__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .repo__tags .chip { font-size: 0.5rem; padding: 6px 9px; }
 .repo__cta {
@@ -431,6 +441,29 @@
 }
 .repo__cta span { transition: transform 0.4s var(--ease); }
 .repo:hover .repo__cta span { transform: translateX(4px); }
+
+.gh-extra {
+  position: relative; z-index: 1; margin-top: 22px; padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.gh-extra__label {
+  margin: 0 0 10px; color: #8f9bae; font-size: 0.52rem; letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.gh-extra__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gh-extra__item {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px 14px;
+  border-radius: 14px; border: 1px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.gh-extra__item:hover { border-color: rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.06); }
+.gh-extra__item:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.gh-extra__name {
+  font-family: var(--font-display); font-weight: 600; font-size: 0.86rem;
+  letter-spacing: -0.02em; color: var(--paper);
+}
+.gh-extra__desc { font-size: 0.73rem; line-height: 1.5; color: #93a0b2; }
 
 /* ---------- Experiencia ---------- */
 .experience {
