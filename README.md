@@ -26,6 +26,13 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especia
 - **Accesibilidad**: roles y estados ARIA, foco visible, foco atrapado en modales, `inert` en el fondo y respeto a `prefers-reduced-motion`.
 - **Rendimiento**: sin `backdrop-filter` en elementos fijos o animados, canvas del hero con trazado por lotes a 30 fps, cursor y tilt con `transform` en `requestAnimationFrame` y animaciones de reveal por `IntersectionObserver`.
 
+## Páginas compartibles y SEO
+
+- Cada caso de estudio tiene una página estática propia en `casos/<caso>.html`, con canónica, Open Graph por caso (imagen 1200×630) y datos estructurados `Article`. Enlaza de vuelta al portafolio y abre el caso completo en `/#caso-<caso>`.
+- La portada usa una imagen OG propia de 1200×630, `robots.txt`, `sitemap.xml` y JSON-LD de `Person` + `ItemList` de casos y repositorios.
+- `scripts/generar_casos.mjs` regenera las páginas de caso y el sitemap desde `assets/js/data.js` (fuente de contenido de los casos); no requiere dependencias.
+- `scripts/verificar.mjs` valida enlaces y recursos locales, anclas, sintaxis JS, diccionario inglés, JSON-LD, OG, sitemap y robots. Se ejecuta en CI (`.github/workflows/ci.yml`) en cada push.
+
 ## Stack
 
 - HTML5 semántico
@@ -39,11 +46,15 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especia
 ```text
 .
 ├── index.html
+├── robots.txt
+├── sitemap.xml
 ├── CV_Fabian_Urteaga_Ramirez.pdf
+├── casos/            # 5 páginas estáticas compartibles con OG y JSON-LD propios
+├── scripts/          # generar_casos.mjs (opcional) y verificar.mjs (CI)
 └── assets
-    ├── css/        # estilos base, secciones de trabajo, panel, cierre y features
+    ├── css/        # estilos base, secciones de trabajo, panel, cierre, features y casos
     ├── fonts/      # Space Grotesk, Manrope, JetBrains Mono, Instrument Serif
-    ├── img/        # retrato, favicon y capturas de repositorios en img/repos/
+    ├── img/        # retrato, favicon, capturas de repositorios y tarjetas OG 1200×630
     ├── js/         # datos, panel, interacciones, efectos y features
     └── CV_Fabian_Urteaga_Ramirez.docx
 ```
