@@ -38,7 +38,12 @@ try {
   data = new Function('window', src + '; return window.PORTFOLIO_DATA;')({});
   const keys = Object.keys(data.projects || {});
   if (keys.length !== 5) fail(`data.js: se esperaban 5 casos y hay ${keys.length}`);
-  pass(`data.js cargado (${keys.length} casos)`);
+  for (const key of keys) {
+    const p = data.projects[key];
+    if (!p.evidence || !p.evidence.status || !p.evidence.note) fail(`data.js: caso ${key} sin bloque de evidencia`);
+    else if (!Array.isArray(p.evidence.links) || p.evidence.links.length < 2) fail(`data.js: caso ${key} con enlaces de evidencia insuficientes`);
+  }
+  pass(`data.js cargado (${keys.length} casos con evidencia)`);
 } catch (error) {
   fail(`data.js no evalúa: ${error.message}`);
 }
@@ -127,7 +132,7 @@ try {
   for (const [key, value] of entries) {
     if (!key.trim() || typeof value !== 'string' || !value.trim()) fail(`english.js: entrada vacía (${key.slice(0, 40)})`);
   }
-  for (const key of ['Inicio', 'Proyectos', 'Contacto', 'Demo en vivo']) {
+  for (const key of ['Inicio', 'Proyectos', 'Contacto', 'Demo en vivo', 'Ver datos del gráfico', 'Evidencia']) {
     if (!dictionary[key]) fail(`english.js: falta traducción clave "${key}"`);
   }
   pass(`english.js válido (${entries.length} entradas)`);
@@ -149,6 +154,8 @@ for (const key of keys) {
   if (!html.includes(`<link rel="canonical" href="${SITE}/casos/${key}.html">`)) fail(`${rel}: canonical incorrecto`);
   if (!html.includes(`<meta property="og:image" content="${SITE}/assets/img/og/caso-${key}.jpg">`)) fail(`${rel}: og:image incorrecto`);
   if (!html.includes(`../#caso-${key}`)) fail(`${rel}: no enlaza al caso dentro del portafolio`);
+  if (!html.includes('04 · Evidencia')) fail(`${rel}: falta bloque de evidencia`);
+  if (!html.includes('CV_Fabian_Urteaga_Ramirez.pdf')) fail(`${rel}: la evidencia no enlaza al CV`);
   if (!sitemap.includes(`<loc>${SITE}/casos/${key}.html</loc>`)) fail(`sitemap.xml: falta ${rel}`);
   const og = `assets/img/og/caso-${key}.jpg`;
   if (!existsSync(join(ROOT, og))) fail(`Falta imagen OG: ${og}`);
@@ -166,7 +173,9 @@ if (!mainJsonLd.some((item) => item['@type'] === 'Person')) fail('index.html: fa
 if (!mainJsonLd.some((item) => item['@type'] === 'ItemList')) fail('index.html: falta JSON-LD ItemList de proyectos');
 if (!index.includes('og:image" content="' + SITE + '/assets/img/og/og-portfolio.jpg"')) fail('index.html: og:image no apunta a la tarjeta 1200×630');
 if (!index.includes('og:image:width" content="1200"') || !index.includes('og:image:height" content="630"')) fail('index.html: faltan dimensiones OG');
-pass('Metadatos sociales y datos estructurados correctos');
+if (!index.includes('id="panelTable"')) fail('index.html: falta contenedor de tabla accesible del panel');
+if (!index.includes('id="panelTip" aria-hidden="true"')) fail('index.html: tooltip del panel sin aria-hidden inicial');
+pass('Metadatos sociales, datos estructurados y panel accesible correctos');
 
 /* ---------- Resultado ---------- */
 if (errors.length) {

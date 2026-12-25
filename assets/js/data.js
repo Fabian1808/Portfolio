@@ -140,7 +140,15 @@ window.PORTFOLIO_DATA = {
       role: 'Practicante de Business Intelligence · Costos y Presupuesto',
       context: 'Unidad minera · Nexa Resources',
       tools: ['Power Query', 'Power BI', 'Python', 'Control de sobretiempos'],
-      quote: 'Pregunta de negocio → dato reconciliado → decisión con evidencia.'
+      quote: 'Pregunta de negocio → dato reconciliado → decisión con evidencia.',
+      evidence: {
+        status: 'Caso laboral · datos internos no publicables',
+        note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción metodológica del caso; las marcaciones originales son datos operativos internos.',
+        links: [
+          { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
+          { label: 'LinkedIn — trayectoria profesional', type: 'url', path: 'https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252' }
+        ]
+      }
     },
     costos: {
       num: '02', company: 'Nexa Resources', year: '2026 · Minería', title: 'Plan de reducción de costos con 3 dashboards',
@@ -162,7 +170,15 @@ window.PORTFOLIO_DATA = {
       role: 'Practicante de Business Intelligence · Costos y Presupuesto',
       context: 'Unidad minera · Nexa Resources',
       tools: ['Power BI', 'Power Pivot', 'DAX', 'SAP FICO / FM / PS', 'Power Query'],
-      quote: 'Una sola capa de verdad para decidir todos los días.'
+      quote: 'Una sola capa de verdad para decidir todos los días.',
+      evidence: {
+        status: 'Caso laboral · datos internos no publicables',
+        note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción del caso; presupuestos, costos y dashboards internos no se publican.',
+        links: [
+          { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
+          { label: 'LinkedIn — trayectoria profesional', type: 'url', path: 'https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252' }
+        ]
+      }
     },
     almacen: {
       num: '03', company: 'Nexa Resources', year: '2026 · Minería', title: 'Control automatizado de salidas de almacén',
@@ -183,7 +199,15 @@ window.PORTFOLIO_DATA = {
       role: 'Practicante de Business Intelligence · Costos y Presupuesto',
       context: 'Unidad minera · Nexa Resources',
       tools: ['Automatización low-code', 'Control de costos', 'Valorización', 'SAP'],
-      quote: 'Un buen control no solo detecta: evita que el error llegue al resultado.'
+      quote: 'Un buen control no solo detecta: evita que el error llegue al resultado.',
+      evidence: {
+        status: 'Caso laboral · datos internos no publicables',
+        note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción del caso; las salidas de almacén y valorizaciones originales son información interna.',
+        links: [
+          { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
+          { label: 'LinkedIn — trayectoria profesional', type: 'url', path: 'https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252' }
+        ]
+      }
     },
     etl: {
       num: '04', company: 'Proyecto de datos', year: 'ETL + BI · Suministros', title: 'ETL en Python y Power BI para suministros',
@@ -204,7 +228,15 @@ window.PORTFOLIO_DATA = {
       role: 'Analista de datos · ETL y modelado',
       context: 'Datos de suministros · Lima, Perú',
       tools: ['Python', 'pandas', 'Power Query', 'Power BI', 'Access'],
-      quote: 'Primero datos confiables. Después, decisiones.'
+      quote: 'Primero datos confiables. Después, decisiones.',
+      evidence: {
+        status: 'Caso laboral · fuentes internas no publicables',
+        note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción del caso; las bases Access originales de suministros no son públicas.',
+        links: [
+          { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
+          { label: 'LinkedIn — trayectoria profesional', type: 'url', path: 'https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252' }
+        ]
+      }
     },
     lowcode: {
       num: '05', company: 'Nexa Resources · OCA Global', year: 'Low-code · Tiempo real', title: 'Aplicaciones low-code con monitoreo en tiempo real',
@@ -225,7 +257,15 @@ window.PORTFOLIO_DATA = {
       role: 'Diseño de arquitectura de datos · Low-code',
       context: 'Sistema Central de Contratos (Nexa) · OperationSmart (OCA Global)',
       tools: ['Power Apps', 'AppSheet', 'Dataverse', 'Modelado de datos'],
-      quote: 'La mejor app empieza por un buen modelo de datos.'
+      quote: 'La mejor app empieza por un buen modelo de datos.',
+      evidence: {
+        status: 'Casos laborales · aplicaciones internas no públicas',
+        note: 'No hay repositorio público ni demo abierta de estas aplicaciones. La evidencia disponible es el CV y la descripción del caso; las apps low-code y sus datos pertenecen a organizaciones privadas.',
+        links: [
+          { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
+          { label: 'LinkedIn — trayectoria profesional', type: 'url', path: 'https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252' }
+        ]
+      }
     }
   },
 

@@ -133,6 +133,20 @@ h1 {
 .case-main p { margin: 0; }
 .case-main ul { margin: 0; padding-left: 20px; }
 .case-main li { margin-bottom: 9px; }
+.evidence-status {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.evidence-links a { color: var(--lime); text-underline-offset: 3px; }
+.evidence-links a:hover { color: var(--paper); }
 .case-aside {
   padding: 22px; border: 1px solid var(--line); border-radius: 20px;
   background: rgba(255, 255, 255, 0.035);

@@ -279,6 +279,13 @@
             <h3><span>01</span> El reto</h3><p>${p.challenge}</p>
             <h3><span>02</span> Qué hice</h3><ul>${p.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
             <h3><span>03</span> Impacto</h3><p>${p.impact}</p>
+            ${p.evidence ? `<h3><span>04</span> Evidencia</h3>
+              <p class="case__evidence-status">${p.evidence.status}</p>
+              <p>${p.evidence.note}</p>
+              <p class="case__evidence-links">${(p.evidence.links || []).map((link) => link.type === 'file'
+                ? `<a href="${link.path}">${link.label}</a>`
+                : `<a href="${link.path}" target="_blank" rel="noopener noreferrer">${link.label}</a>`
+              ).join(' · ')}</p>` : ''}
           </div>
           <aside class="case__aside">
             <div><span class="mono">Rol</span><p>${p.role}</p></div>

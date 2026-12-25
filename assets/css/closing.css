@@ -188,6 +188,21 @@
   content: ''; position: absolute; left: 0; top: 0.64em; width: 7px; height: 7px; border-radius: 50%;
   background: var(--lime); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.1);
 }
+.case__evidence-status {
+  display: inline-block;
+  margin: 0 0 8px !important;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lime) !important;
+}
+.case__evidence-links { font-size: 0.86rem !important; }
+.case__evidence-links a { color: var(--lime); text-underline-offset: 3px; }
+.case__evidence-links a:hover { color: var(--paper); }
 .case__aside {
   align-self: start; display: flex; flex-direction: column; gap: 20px; padding: 22px;
   border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.025);

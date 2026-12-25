@@ -26,6 +26,23 @@ const truncate = (value, max = 156) => {
   return cut.slice(0, cut.lastIndexOf(' ')).trimEnd() + '…';
 };
 
+const evidenceSection = (p) => {
+  const ev = p.evidence;
+  if (!ev) return '';
+  const links = (ev.links || []).map((link) => {
+    if (link.type === 'file') {
+      return `<a href="../${esc(link.path)}">${esc(link.label)}</a>`;
+    }
+    return `<a href="${esc(link.path)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`;
+  }).join(' · ');
+  return `<section>
+          <h2>04 · Evidencia</h2>
+          <p class="evidence-status">${esc(ev.status)}</p>
+          <p>${esc(ev.note)}</p>
+          <p class="evidence-links">${links}</p>
+        </section>`;
+};
+
 const page = (key, p) => {
   const url = `${SITE}/casos/${key}.html`;
   const image = `${SITE}/assets/img/og/caso-${key}.jpg`;
@@ -116,6 +133,7 @@ const page = (key, p) => {
           <h2>03 · Impacto</h2>
           <p>${esc(p.impact)}</p>
         </section>
+        ${evidenceSection(p)}
       </div>
 
       <aside class="case-aside" aria-label="Contexto del caso">

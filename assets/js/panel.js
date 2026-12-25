@@ -15,6 +15,7 @@
   const metaEl = document.getElementById('panelMeta');
   const tip = document.getElementById('panelTip');
   const stage = document.getElementById('panelStage');
+  const tableEl = document.getElementById('panelTable');
   const tabs = Array.from(root.querySelectorAll('[data-panel-tab]'));
   if (!chartEl || !chartHead || !kpisEl || !readingEl || !metaEl) return;
 
@@ -28,34 +29,49 @@
   let seriesKey = 'opex';
   let tips = [];
 
-  /* ---------- Tooltip compartido ---------- */
+  /* ---------- Tooltip compartido (puntero y teclado) ---------- */
   function hideTip() {
-    if (tip) tip.classList.remove('is-visible');
+    if (!tip) return;
+    tip.classList.remove('is-visible');
+    tip.setAttribute('aria-hidden', 'true');
   }
 
-  function placeTip(e) {
+  function placeTipAt(clientX) {
     if (!tip) return;
     const wrap = chartEl.parentElement;
     const wr = wrap.getBoundingClientRect();
     const half = Math.min(150, (tip.offsetWidth || 220) / 2);
-    const x = Math.min(Math.max(e.clientX - wr.left, half), Math.max(half, wr.width - half));
+    const x = Math.min(Math.max(clientX - wr.left, half), Math.max(half, wr.width - half));
     tip.style.left = x + 'px';
     tip.style.top = (chartEl.offsetTop || 0) + 'px';
+  }
+
+  function showTip(g, e) {
+    const idx = Number(g.getAttribute('data-tip'));
+    if (!tip || !tips[idx]) return;
+    tip.innerHTML = tips[idx];
+    tip.setAttribute('aria-hidden', 'false');
+    tip.classList.add('is-visible');
+    if (e && typeof e.clientX === 'number' && e.type !== 'focus') {
+      placeTipAt(e.clientX);
+      return;
+    }
+    const gr = g.getBoundingClientRect();
+    placeTipAt(gr.left + gr.width / 2);
   }
 
   function bindTips() {
     if (!tip) return;
     chartEl.querySelectorAll('[data-tip]').forEach((g) => {
-      const show = (e) => {
-        const idx = Number(g.getAttribute('data-tip'));
-        if (!tips[idx]) return;
-        tip.innerHTML = tips[idx];
-        tip.classList.add('is-visible');
-        placeTip(e);
-      };
+      const show = (e) => showTip(g, e);
       g.addEventListener('pointerenter', show);
       g.addEventListener('pointermove', show);
       g.addEventListener('pointerleave', hideTip);
+      g.addEventListener('focus', show);
+      g.addEventListener('blur', hideTip);
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') hideTip();
+      });
     });
   }
 
@@ -100,7 +116,8 @@
       const diff = ((r - b) / b) * 100;
       const diffTxt = (diff > 0 ? '+' : '') + fmt1(diff) + '%';
       tips[i] = `<b>${MONTHS[i]}</b> · presupuesto ${fmt2(b)} · real ${fmt2(r)} ${s.unit} · ${diffTxt}`;
-      groups += `<g class="dp-group" data-tip="${i}">
+      const tipText = tips[i].replace(/<[^>]+>/g, '');
+      groups += `<g class="dp-group" data-tip="${i}" tabindex="0" focusable="true" role="img" aria-label="${tipText}">
         <rect x="${(cx - colW / 2).toFixed(1)}" y="${P.t}" width="${colW.toFixed(1)}" height="${plotH}" class="dp-hit"/>
         <rect x="${bx.toFixed(1)}" y="${y(b).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" class="dp-bar dp-bar--muted" style="animation-delay:${(i * 0.03).toFixed(2)}s"/>
         <rect x="${rx.toFixed(1)}" y="${y(r).toFixed(1)}" width="${bw.toFixed(1)}" height="${rh.toFixed(1)}" rx="3" class="dp-bar dp-bar--real" style="animation-delay:${(0.08 + i * 0.03).toFixed(2)}s"/>
@@ -152,7 +169,8 @@
       const diff = r.solicitadas - r.validadas;
       const pct = r.solicitadas ? (diff / r.solicitadas) * 100 : 0;
       tips[i] = `<b>${r.turno}</b> · solicitadas ${fmtInt(r.solicitadas)} · validadas ${fmtInt(r.validadas)} · diferencia ${fmtInt(diff)} (${fmt1(pct)}%)`;
-      groups += `<g class="dp-hgroup" data-tip="${i}">
+      const tipText = tips[i].replace(/<[^>]+>/g, '');
+      groups += `<g class="dp-hgroup" data-tip="${i}" tabindex="0" focusable="true" role="img" aria-label="${tipText}">
         <rect x="${P.l}" y="${(P.t + rowH * i).toFixed(1)}" width="${plotW}" height="${rowH.toFixed(1)}" class="dp-hit"/>
         <rect x="${P.l}" y="${(top - gap / 2 - barH).toFixed(1)}" width="${wS.toFixed(1)}" height="${barH.toFixed(1)}" rx="4" class="dp-hbar dp-hbar--muted" style="animation-delay:${(i * 0.07).toFixed(2)}s"/>
         <rect x="${P.l}" y="${(top + gap / 2).toFixed(1)}" width="${wV.toFixed(1)}" height="${barH.toFixed(1)}" rx="4" class="dp-hbar dp-hbar--real" style="animation-delay:${(0.1 + i * 0.07).toFixed(2)}s"/>
@@ -217,6 +235,54 @@
     ).join('')}</div>`;
   }
 
+  /* ---------- Tabla alternativa de datos (accesible y copiable) ---------- */
+  function renderDataTable(tab) {
+    if (!tableEl) return;
+    let caption;
+    let headers;
+    let rows;
+    if (tab === 'opex') {
+      const s = DATA.opexCapex[seriesKey];
+      caption = `${seriesKey.toUpperCase()} · ${s.unit}`;
+      headers = ['Mes', 'Presupuesto', 'Real', 'Diferencia'];
+      rows = MONTHS.map((month, i) => {
+        const b = s.budget[i];
+        const r = s.real[i];
+        const diff = ((r - b) / b) * 100;
+        return [
+          month,
+          fmt2(b),
+          fmt2(r),
+          (diff > 0 ? '+' : '') + fmt1(diff) + '%'
+        ];
+      });
+    } else {
+      const rowsOvertime = (DATA.overtime && DATA.overtime.rows) || [];
+      caption = 'Registros por turno';
+      headers = ['Turno', 'Solicitadas', 'Validadas', 'Diferencia'];
+      rows = rowsOvertime.map((r) => [
+        r.turno,
+        fmtInt(r.solicitadas),
+        fmtInt(r.validadas),
+        '−' + fmtInt(r.solicitadas - r.validadas)
+      ]);
+    }
+    const head = headers.map((h) => `<th scope="col">${h}</th>`).join('');
+    const body = rows.map((row) =>
+      `<tr>${row.map((cell, i) =>
+        i === 0 ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`
+      ).join('')}</tr>`
+    ).join('');
+    tableEl.innerHTML = `<summary>Ver datos del gráfico</summary>
+      <div class="dp-table-scroll">
+        <table>
+          <caption>${caption}</caption>
+          <thead><tr>${head}</tr></thead>
+          <tbody>${body}</tbody>
+        </table>
+      </div>`;
+  }
+
   function renderChartFor(tab) {
     hideTip();
     if (tab === 'opex') {
@@ -242,6 +308,7 @@
         ${legend([{ cls: 'is-muted', label: 'Solicitadas' }, { cls: 'is-real', label: 'Validadas' }])}`;
       chartEl.innerHTML = overtimeChart();
     }
+    renderDataTable(tab);
     bindTips();
   }
 

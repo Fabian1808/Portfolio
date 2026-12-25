@@ -19,11 +19,11 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especia
 - **Tema y acento**: tema automático, claro u oscuro (respeta `prefers-color-scheme`) y acento lima, cielo, coral o ámbar; se guarda en `localStorage` y se aplica antes del primer pintado.
 - **Mini-demo de presupuesto**: tres sliders (presupuesto base, horas extras y control de marcaciones) que recalculan el gasto real y el ahorro estimado en vivo.
 - **Casos de estudio**: modal accesible con enlace directo (`#caso-<clave>`), navegación con `←` / `→` / `Esc`, paginador y botón para compartir el enlace.
-- **Panel de operación**: pestañas OPEX/CAPEX (barras mensuales presupuesto vs. real con alternador OPEX/CAPEX) y Sobretiempos (solicitadas vs. validadas por turno), con tooltips, KPIs y navegación por teclado. Las series son ilustrativas y así se indica en pantalla.
+- **Panel de operación**: pestañas OPEX/CAPEX (barras mensuales presupuesto vs. real con alternador OPEX/CAPEX) y Sobretiempos (solicitadas vs. validadas por turno), con KPIs, navegación por teclado y tooltips accesibles por puntero y foco. Cada gráfico ofrece una tabla alternativa desplegable («Ver datos del gráfico») con los mismos valores. Las series son ilustrativas y así se indica en pantalla.
 - **Vista previa del CV**: modal con el CV completo en HTML y descarga en PDF y `.docx` desde el encabezado, el menú móvil y las acciones rápidas.
 - **Tour guiado**: recorrido de 7 pasos que se inicia desde el botón «Tour guiado» del pie de página (ya no se abre automáticamente), con progreso, teclado (`←` / `→` / `Esc`), foco atrapado y opción de omitirlo.
 - **Acciones para reclutadores**: WhatsApp con mensaje precargado, resumen copiable al portapapeles y vCard `.vcf` descargable.
-- **Accesibilidad**: roles y estados ARIA, foco visible, foco atrapado en modales, `inert` en el fondo y respeto a `prefers-reduced-motion`.
+- **Accesibilidad**: roles y estados ARIA, foco visible, `inert` en el fondo de modales, tooltips del panel por foco y tabla alternativa de datos, y respeto a `prefers-reduced-motion`.
 - **Rendimiento**: sin `backdrop-filter` en elementos fijos o animados, canvas del hero con trazado por lotes a 30 fps, cursor y tilt con `transform` en `requestAnimationFrame` y animaciones de reveal por `IntersectionObserver`.
 
 ## Páginas compartibles y SEO
@@ -31,7 +31,8 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especia
 - Cada caso de estudio tiene una página estática propia en `casos/<caso>.html`, con canónica, Open Graph por caso (imagen 1200×630) y datos estructurados `Article`. Enlaza de vuelta al portafolio y abre el caso completo en `/#caso-<caso>`.
 - La portada usa una imagen OG propia de 1200×630, `robots.txt`, `sitemap.xml` y JSON-LD de `Person` + `ItemList` de casos y repositorios.
 - `scripts/generar_casos.mjs` regenera las páginas de caso y el sitemap desde `assets/js/data.js` (fuente de contenido de los casos); no requiere dependencias.
-- `scripts/verificar.mjs` valida enlaces y recursos locales, anclas, sintaxis JS, diccionario inglés, JSON-LD, OG, sitemap y robots. Se ejecuta en CI (`.github/workflows/ci.yml`) en cada push.
+- `scripts/verificar.mjs` valida enlaces y recursos locales, anclas, sintaxis JS, diccionario inglés, JSON-LD, OG, sitemap, robots, bloque de evidencia por caso y contenedor de tabla accesible del panel. Se ejecuta en CI (`.github/workflows/ci.yml`) en cada push.
+- **Evidencia por caso**: cada caso de estudio (en la página estática y en el modal) incluye un bloque «Evidencia» con fuentes disponibles. Al ser casos laborales con datos internos, se declara explícitamente que no existe repositorio público ni dataset abierto y se enlazan el CV y LinkedIn; no se atribuyen repositorios de portafolio no relacionados.
 
 ## Stack
 
@@ -84,4 +85,4 @@ El sitio se publica con GitHub Pages desde la rama `main` y la carpeta `/ (root)
 
 ## Nota
 
-Los resultados de los casos de estudio corresponden a proyectos desarrollados en Nexa Resources; los datos sensibles fueron omitidos o generalizados. Los repositorios de GitHub son proyectos de portafolio con datos públicos o sintéticos. Las capturas de los repositorios corresponden a la versión documentada en este repositorio.
+Los resultados de los casos de estudio corresponden a proyectos desarrollados en Nexa Resources (y OCA Global en el caso low-code); los datos sensibles fueron omitidos o generalizados y no existe repositorio público de esos proyectos laborales. Los repositorios de GitHub son proyectos de portafolio con datos públicos o sintéticos. Las capturas de los repositorios corresponden a la versión documentada en este repositorio.
