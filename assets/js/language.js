@@ -65,7 +65,7 @@
     'Dos vistas para leer la operación: ejecución OPEX/CAPEX y control de sobretiempos. Series ilustrativas; las cifras verificadas están en los casos y en los repositorios.':'Two views to read the operation: OPEX/CAPEX execution and overtime control. Labeled illustrative series; verified figures are in the case studies and repositories.',
     'Diplomado en Analítica de Datos':'Diploma in Data Analytics','Asistentes de IA':'AI assistants',
     'Ing. Industrial · Diplomado en Analítica de Datos':'Industrial Engineer · Diploma in Data Analytics',
-    'OPEX / CAPEX':'OPEX / CAPEX'
+    'OPEX / CAPEX':'OPEX / CAPEX','Demo en vivo':'Live demo','Abrir demo en vivo de mining-cost-control':'Open the mining-cost-control live demo'
   };
   const button = document.createElement('button');
   button.type = 'button';

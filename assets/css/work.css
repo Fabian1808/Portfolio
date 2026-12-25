@@ -391,6 +391,7 @@
 .gh__title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.06em; letter-spacing: -0.015em; color: var(--lime); }
 .gh__intro { justify-self: end; max-width: 440px; }
 .gh__intro p { margin-bottom: 20px; font-size: 0.93rem; line-height: 1.68; color: #a9b3c2; }
+.gh__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .gh__intro .btn svg { width: 16px; height: 16px; }
 .gh__intro .btn svg:first-child { fill: currentColor; stroke: none; }
 

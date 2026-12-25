@@ -52,7 +52,7 @@ Portafolio profesional de **Fabian Urteaga Ramírez**, Analista de Datos especia
 
 | Repositorio | Qué demuestra | Verificación |
 |---|---|---|
-| [mining-cost-control](https://github.com/Fabian1808/mining-cost-control) | Simulación end-to-end de costos mineros con datos sintéticos: OPEX/CAPEX, costos unitarios, contratistas y forecast con backtesting en Streamlit (10 páginas). | 43 tests, CI y capturas reales del dashboard. |
+| [mining-cost-control](https://github.com/Fabian1808/mining-cost-control) | Simulación end-to-end de costos mineros con datos sintéticos: OPEX/CAPEX, costos unitarios, contratistas y forecast con backtesting en Streamlit (10 páginas). | [Demo en vivo en Streamlit](https://mining-cost-control-cpvrkxwkx7hgxtdbi5eir2.streamlit.app/), 43 tests, CI y capturas reales del dashboard. |
 | [Maintenance-planning-control-tower](https://github.com/Fabian1808/Maintenance-planning-control-tower) | Torre de control de mantenimiento inspirada en SAP PM: KPIs de confiabilidad, backlog, parada mayor y tablero Power BI de 6 páginas y 69 visuales. | 6 tests, 42 controles SQL, CI y datos sintéticos reproducibles. |
 | [Analisis_Financiero_Integral_SEC](https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC) | 46.484 presentaciones, 7.713 empresas y 25,8 millones de hechos XBRL de la SEC en DuckDB para analizar crecimiento, rentabilidad y riesgo. | Notebook ejecutado (65 celdas, 0 errores), tests de integridad y CI. |
 | [SLA_anomalias_y_forecast](https://github.com/Fabian1808/SLA_anomalias_y_forecast) | Diagnóstico de SLA sobre 2.330 tickets: 33,6 % de incumplimiento, anomalías con Isolation Forest y proyección a 8 semanas con backtesting. | Notebook ejecutado (21 celdas de código, 0 errores), figuras verificadas y CI. |
@@ -66,6 +66,7 @@ El sitio se publica con GitHub Pages desde la rama `main` y la carpeta `/ (root)
 ## Enlaces
 
 - Portafolio: [fabian1808.github.io/Portfolio](https://fabian1808.github.io/Portfolio/)
+- Demo mining-cost-control: [Streamlit](https://mining-cost-control-cpvrkxwkx7hgxtdbi5eir2.streamlit.app/)
 - GitHub: [github.com/Fabian1808](https://github.com/Fabian1808)
 - LinkedIn: [fabian-urteaga-ramirez-454750252](https://www.linkedin.com/in/fabian-urteaga-ramirez-454750252)
 - Correo: [fabianurteaga1808@gmail.com](mailto:fabianurteaga1808@gmail.com)
