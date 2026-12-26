@@ -101,7 +101,7 @@
       <path d="M228 54 L198 132" class="viz-line viz-line--lime"/>
       <circle cx="194" cy="132" r="4" class="viz-dot"/>
       <rect x="170" y="24" width="116" height="30" rx="9" class="viz-box viz-box--lime"/>
-      <text x="228" y="43" text-anchor="middle" class="viz-label viz-label--lime">−16% COSTOS</text>
+      <text x="228" y="43" text-anchor="middle" class="viz-label viz-label--lime">−12% ILUSTR.</text>
       <text x="150" y="220" text-anchor="middle" class="viz-label viz-label--dim" style="font-size:7.5px">DESVIACIÓN · INDUCTORES · AHORRO</text>
     </svg>`;
   }
@@ -119,7 +119,7 @@
       <circle cx="150" cy="116" r="74" class="viz-ring viz-dash"/>
       <circle cx="150" cy="116" r="58" class="viz-box viz-box--lime"/>
       <text x="150" y="96" text-anchor="middle" class="viz-label viz-label--dim" style="font-size:7px">DECISIÓN</text>
-      <text x="150" y="119" text-anchor="middle" class="viz-big viz-big--lime" style="font-size:20px">S/ 250K</text>
+      <text x="150" y="119" text-anchor="middle" class="viz-big viz-big--lime" style="font-size:20px">S/ 100K</text>
       <text x="150" y="135" text-anchor="middle" class="viz-label viz-label--dim" style="font-size:7px">EVITADOS</text>
     </svg>`;
   }

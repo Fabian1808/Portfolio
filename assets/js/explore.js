@@ -82,7 +82,7 @@
         c.append(btn('Abrir caso', () => openCase(key)));
         g.append(c);
       });
-      panels.append(el('p', 'Gráficos decorativos ilustrativos. Las cifras reales figuran en cada caso.', 'explore-note'));
+      panels.append(el('p', 'Gráficos decorativos con cifras ficticias.', 'explore-note'));
     },
     () => {
       const list = el('ol', '', 'explore-timeline');

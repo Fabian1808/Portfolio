@@ -197,20 +197,20 @@
   const CONTENT = {
     opex: {
       kpis: [
-        { v: 'S/ 10 M', l: 'base presupuestal OPEX bajo control' },
-        { v: 'US$ 7 M', l: 'base presupuestal CAPEX bajo control' },
-        { v: '−16%', l: 'reducción de costos del plan' }
+        { v: 'S/ 5 M', l: 'base OPEX ficticia' },
+        { v: 'US$ 2 M', l: 'base CAPEX ficticia' },
+        { v: '−12%', l: 'reducción OPEX (ilustrativa)' }
       ],
-      reading: 'Serie ilustrativa: el gasto real cierra <strong>−16 %</strong> frente al presupuesto OPEX, en línea con el plan de reducción de costos. En CAPEX, ejecutar por debajo del 100 % no siempre es ahorro: parte del gasto se reprograma al siguiente periodo.',
+      reading: 'Serie ilustrativa: el gasto real cierra <strong>−12 %</strong> frente al presupuesto OPEX. En CAPEX, ejecutar por debajo del 100 % no siempre es ahorro: parte del gasto se reprograma al siguiente periodo.',
       chips: ['Power BI', 'Power Pivot', 'DAX', 'SAP FICO / FM / PS', 'Forecast mensual']
     },
     sobretiempos: {
       kpis: [
-        { v: '+180,000', l: 'marcaciones reconciliadas en 3 turnos' },
-        { v: 'S/ 250 K', l: 'evitados en 2026 en horas extras' },
-        { v: '4 h → 20 min', l: 'reportes de costos automatizados' }
+        { v: '+100,000', l: 'marcaciones ficticias en 3 turnos' },
+        { v: 'S/ 100 K', l: 'horas extras evitadas (ilustrativo)' },
+        { v: '4 h → 30 min', l: 'reportes automatizados (ilustrativo)' }
       ],
-      reading: 'Distribución ilustrativa: cerca del <strong>4 %</strong> de las horas solicitadas no tendría respaldo en marcaciones. La cifra verificada del proyecto es la reconciliación de <strong>+180,000 marcaciones</strong> en 3 turnos, que permitió evitar <strong>S/ 250,000</strong> y pasar de horas a minutos de revisión.',
+      reading: 'Distribución ilustrativa: cerca del <strong>4 %</strong> de las horas solicitadas no tendría respaldo en marcaciones. En este ejemplo ficticio, reconciliar <strong>+100,000 marcaciones</strong> en 3 turnos permite evitar <strong>S/ 100,000</strong> y pasar de horas a minutos de revisión.',
       chips: ['Power Query', 'Power BI', 'Python', 'Control de sobretiempos', '3 turnos']
     }
   };

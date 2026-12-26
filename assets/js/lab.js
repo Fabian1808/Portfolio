@@ -82,7 +82,7 @@
   });
   const recruiter = dialog('Resumen en 60 segundos');
   recruiter.append(el('p', 'Fabián Urteaga Ramírez · Analista de Datos y Business Intelligence'));
-  recruiter.append(el('h3', 'Impacto'), el('p', 'S/ 250,000 evitados en horas extras y más de S/ 150,000 en control de almacén. Reportes reducidos de 4 horas a 20 minutos.'));
+  recruiter.append(el('h3', 'Impacto'), el('p', 'Control de sobretiempos, control de salidas de almacén y automatización de reportes de costos.'));
   recruiter.append(el('h3', 'Herramientas'), el('p', 'Power BI · SQL · Python · SAP · Power Query · Power Apps · Power Automate'));
   recruiter.append(el('h3', 'Disponibilidad'), el('p', 'Lima, Perú · Contacto: fabianurteaga1808@gmail.com'));
   recruiter.append(button('Imprimir / guardar PDF', () => {

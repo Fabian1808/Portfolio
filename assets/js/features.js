@@ -215,7 +215,7 @@
           <section class="cv-block cv-block--wide">
             <h3 class="mono">Perfil profesional</h3>
             <p>Ingeniero Industrial titulado (décimo superior, UTP), con diplomado en Analítica de Datos (ESAN) y 2.5 años de experiencia en análisis de datos, Business Intelligence y control de gestión en minería (Nexa Resources) y operaciones (OCA Global, Dominion). Integro, depuro y modelo datos con SQL, Python y Power Query, construyo dashboards en Power BI y automatizo reportes con Power Automate. Analizo desviaciones frente a lo presupuestado, costos unitarios y productividad con datos de SAP, y cuento con experiencia en indicadores HSE.</p>
-            <p class="cv-sheet__highlight"><strong>Resultado en Nexa:</strong> dashboards que sustentaron un plan de 16% de reducción de costos y S/ 3 a 4.5 millones de ahorro estimado. Disponibilidad para campamento minero (8×6, 4×3, 14×7 u otros sistemas) o remoto.</p>
+            <p class="cv-sheet__highlight"><strong>En Nexa:</strong> dashboards de uso diario para control de costos. Disponibilidad para campamento minero (8×6, 4×3, 14×7 u otros sistemas) o remoto.</p>
           </section>
 
           <section class="cv-block">
@@ -233,11 +233,11 @@
           <section class="cv-block">
             <h3 class="mono">Logros clave</h3>
             <ul class="cv-list cv-list--check">
-              <li>16% de reducción de costos y S/ 3 a 4.5 millones de ahorro total estimado en Nexa Resources, con 3 dashboards de uso diario.</li>
-              <li>S/ 250,000 evitados en horas extras en 2026 al reconciliar más de 180,000 marcaciones de molinetes.</li>
-              <li>Reportes de control de costos reducidos de 4 horas a 20 minutos.</li>
-              <li>Más de S/ 150,000 evitados al validar costos y valorizaciones en salidas de almacén.</li>
-              <li>ETL en Python de 2 bases Access con más de 2 millones de filas y seguimiento en línea en Power BI.</li>
+              <li>Dashboards de uso diario para el control de costos y presupuesto.</li>
+              <li>Conciliación de marcaciones de molinetes para el control de sobretiempos.</li>
+              <li>Automatización de reportes de control de costos.</li>
+              <li>Control de costos y valorizaciones en salidas de almacén.</li>
+              <li>ETL en Python de bases Access y seguimiento en línea en Power BI.</li>
             </ul>
           </section>
 
@@ -258,11 +258,11 @@
                 <div class="cv-job__head"><strong>Nexa Resources</strong><span class="mono">Jun 2026 — Actualidad</span></div>
                 <p class="cv-job__role">Practicante de Business Intelligence · Costos y Presupuesto</p>
                 <ul class="cv-list">
-                  <li>Integro presupuesto, costos, horas extras y marcaciones en 3 dashboards de Power BI y Power Pivot de uso diario; sustentaron el plan de reducción de costos (16% y S/ 3–4.5 M de ahorro total estimado).</li>
-                  <li>Construí el flujo de extracción, limpieza, transformación y conciliación de más de 180,000 marcaciones de molinetes (Power Query, Python y Power BI): la revisión pasó de horas a minutos y se evitaron S/ 250,000 en 2026.</li>
-                  <li>Automaticé los reportes de control de costos con Power Query, Power Apps y Power Automate, reduciendo su elaboración de 4 horas a 20 minutos.</li>
-                  <li>Analizo a diario lo ejecutado contra el presupuesto (base de S/ 10 millones y US$ 7 millones): tendencias, desviaciones, inductores de costo y oportunidades de ahorro.</li>
-                  <li>Diseñé e implementé el control automatizado de salidas de almacén: más de S/ 150,000 evitados al validar costos y valorizaciones.</li>
+                  <li>Integro presupuesto, costos, horas extras y marcaciones en dashboards de Power BI y Power Pivot de uso diario.</li>
+                  <li>Construí el flujo de extracción, limpieza y conciliación de marcaciones de molinetes (Power Query, Python y Power BI).</li>
+                  <li>Automaticé los reportes de control de costos con Power Query, Power Apps y Power Automate.</li>
+                  <li>Analizo a diario lo ejecutado contra el presupuesto: tendencias, desviaciones, inductores de costo y oportunidades de ahorro.</li>
+                  <li>Diseñé e implementé el control automatizado de salidas de almacén.</li>
                   <li>Formulo el presupuesto OPEX y CAPEX y el forecast mensual; diseño la arquitectura de tablas del Sistema Central de Contratos (Power Apps).</li>
                 </ul>
               </div>
@@ -607,7 +607,7 @@
   const RECRUITER_SUMMARY = [
     'Fabian Urteaga Ramírez — Analista de Datos · Control de Costos y Presupuestos · Business Intelligence',
     'Ingeniero Industrial (UTP, décimo superior) con diplomado en Analítica de Datos (ESAN) y 2.5 años de experiencia en minería, operaciones y control de gestión.',
-    'Actualmente en Nexa Resources: dashboards de Power BI y Power Pivot, control presupuestal (base S/ 10 M y US$ 7 M), reconciliación de +180,000 marcaciones (S/ 250,000 evitados en 2026), reportes de costos de 4 h a 20 min y plan que sustentó −16% de costos (S/ 3–4.5 M de ahorro estimado).',
+    'Actualmente en Nexa Resources: dashboards de Power BI y Power Pivot, control presupuestal, conciliación de marcaciones y automatización de reportes de costos.',
     'Stack: Power BI (DAX), SQL, Python (pandas, numpy, Polars), DuckDB, Power Query, Power Apps, Power Automate, SAP FICO/FM/PS, Excel + VBA.',
     'Repositorios verificados en GitHub: mining-cost-control (43 tests), Maintenance-planning-control-tower (6 tests, 42 controles SQL), Analisis_Financiero_Integral_SEC (notebook ejecutado) y SLA_anomalias_y_forecast (21 celdas, 0 errores).',
     'Disponibilidad: campamento minero (8×6, 4×3, 14×7 u otros sistemas) o remoto.',
@@ -691,7 +691,7 @@
         target: '#impacto .section-head',
         fallback: '#impacto',
         title: 'Resultados que se ven',
-        text: 'Cada proyecto nace de una pregunta de negocio. Estas tarjetas resumen el impacto real: reducción de costos, ahorro estimado, sobretiempos y eficiencia operativa.'
+        text: 'Cada proyecto nace de una pregunta de negocio. El panel y el simulador usan datos ficticios.'
       },
       {
         target: '#demo .budget-demo__controls',

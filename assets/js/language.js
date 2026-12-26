@@ -32,7 +32,7 @@
     'Modelado, automatización y análisis de datos.':'Data modeling, automation and analysis.',
     'Explorar impacto':'Explore impact','Explorar proyectos':'Explore projects',
     'Galería de casos. Las fichas resumen el trabajo realizado y enlazan al detalle.':'Case gallery. Each card summarizes the work and links to the details.',
-    'Gráficos decorativos ilustrativos. Las cifras reales figuran en cada caso.':'Illustrative graphics. Actual figures are provided in each case.',
+    'Gráficos decorativos con cifras ficticias.':'Decorative graphics with fictitious figures.',
     'Explora una estimación ilustrativa de ahorro sobre el presupuesto.':'Explore an illustrative estimate of budget savings.',
     'Presupuesto (S/)':'Budget (PEN)','Sobrecosto (%)':'Overrun (%)','Control aplicado (%)':'Control applied (%)',
     'Modelo ilustrativo sin valor de proyección financiera.':'Illustrative model for demonstration purposes.',
@@ -62,10 +62,12 @@
     'Panel de operación':'Operations panel','Operación minera':'Mining operations',
     'Los números, en contexto.':'Numbers in context.','Sobretiempos':'Overtime',
     'Vistas del panel de operación':'Operations panel views',
-    'Dos vistas para leer la operación: ejecución OPEX/CAPEX y control de sobretiempos. Series ilustrativas; las cifras verificadas están en los casos y en los repositorios.':'Two views to read the operation: OPEX/CAPEX execution and overtime control. Labeled illustrative series; verified figures are in the case studies and repositories.',
+    'Dos vistas para leer la operación: ejecución OPEX/CAPEX y control de sobretiempos. Series ilustrativas; los repositorios usan datos públicos o sintéticos.':'Two views to read the operation: OPEX/CAPEX execution and overtime control. Labeled illustrative series; the repositories use public or synthetic data.',
     'Diplomado en Analítica de Datos':'Diploma in Data Analytics','Asistentes de IA':'AI assistants',
     'Ing. Industrial · Diplomado en Analítica de Datos':'Industrial Engineer · Diploma in Data Analytics',
-    'OPEX / CAPEX':'OPEX / CAPEX','Demo en vivo':'Live demo','Abrir demo en vivo de mining-cost-control':'Open the mining-cost-control live demo'
+    'OPEX / CAPEX':'OPEX / CAPEX','Demo en vivo':'Live demo',
+    'Por confidencialidad, las cifras de este portafolio sobre proyectos laborales son ficticias e ilustrativas: no son datos ni resultados de ninguna empresa.':'For confidentiality, the work project figures in this portfolio are fictitious and illustrative: they are not data or results from any company.',
+    'Ilustrativo':'Illustrative','Abrir demo en vivo de mining-cost-control':'Open the mining-cost-control live demo'
   };
   const button = document.createElement('button');
   button.type = 'button';

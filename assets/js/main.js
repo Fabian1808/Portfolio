@@ -520,7 +520,7 @@
   initReveal();
   initNavigation();
   initMenu();
-  initCursor();
+  // initCursor(); desactivado: se usa el cursor normal del sistema
   initMagnetic();
   initTilt();
   whenLoaded(initCounters);

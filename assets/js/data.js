@@ -1,9 +1,4 @@
-/* ==========================================================================
-   DATOS DEL PORTAFOLIO — Fabian Urteaga Ramírez
-   Contenido basado en el CV. Las cifras de impacto son las publicadas en los
-   casos; las series del panel de operación son escenarios ilustrativos
-   etiquetados como tales en pantalla.
-   ========================================================================== */
+/* DATOS DEL PORTAFOLIO. Las cifras de proyectos laborales son ficticias e ilustrativas. */
 window.PORTFOLIO_DATA = {
 
   pipeline: [
@@ -39,10 +34,10 @@ window.PORTFOLIO_DATA = {
       summary: 'Administro dashboards de uso diario, controlo el gasto frente al presupuesto y convierto hallazgos en decisiones de ahorro para la unidad minera.',
       bullets: [
         'Administro y mantengo 3 dashboards en Power BI y Power Pivot (presupuesto y costos, horas extras y marcaciones diarias de contratistas) que los analistas usan todos los días; sobre ellos se armó el plan de reducción de costos.',
-        'Reconcilié +180,000 marcaciones de molinetes de 3 turnos con las horas solicitadas por el contratista de mayor volumen (Power Query, Power BI y Python), con validación con el contratista: S/ 250,000 evitados en 2026.',
-        'Controlo el gasto diario contra el presupuesto (base de S/ 10 M y US$ 7 M): tendencias, desviaciones, inductores de costo y oportunidades de ahorro, con comunicación a jefaturas y Finanzas.',
-        'Reduje los reportes de control de costos de 4 horas a 20 minutos con Power Query, Power Apps y Power Automate, y capacito a los usuarios en SAP y herramientas BI.',
-        'Diseñé e implementé el control automatizado de salidas de almacén, que antes no existía: +S/ 150,000 evitados al validar costos y valorizaciones.',
+        'Reconcilié +100,000 marcaciones de molinetes de 3 turnos con las horas solicitadas por el contratista de mayor volumen (Power Query, Power BI y Python), con validación con el contratista: S/ 100,000 evitados (cifra ilustrativa).',
+        'Controlo el gasto diario contra el presupuesto (base ficticia de S/ 5 M y US$ 2 M): tendencias, desviaciones, inductores de costo y oportunidades de ahorro, con comunicación a jefaturas y Finanzas.',
+        'Reduje los reportes de control de costos de 4 horas a 30 minutos con Power Query, Power Apps y Power Automate, y capacito a los usuarios en SAP y herramientas BI.',
+        'Diseñé e implementé el control automatizado de salidas de almacén, que antes no existía: +S/ 50,000 evitados (cifra ilustrativa) al validar costos y valorizaciones.',
         'Formulo el presupuesto anual OPEX y CAPEX y el forecast mensual; analizo estado de resultados y flujo de caja y preparo presentaciones para comités de costos y planeamiento.'
       ],
       tags: ['Power BI', 'Power Pivot', 'DAX', 'SAP FICO / FM / PS', 'Python', 'Power Query', 'Power Apps', 'Power Automate']
@@ -125,24 +120,24 @@ window.PORTFOLIO_DATA = {
       lead: '¿Se están pagando horas extras que no corresponden? Convertí esa pregunta de negocio en un análisis reproducible que cruza marcaciones reales con horas solicitadas.',
       tags: ['Power Query', 'Power BI', 'Python', 'Control de sobretiempos'],
       metrics: [
-        { value: 'S/ 250,000', label: 'evitados en 2026' },
-        { value: '+180,000', label: 'marcaciones reconciliadas' },
+        { value: 'S/ 100,000', label: 'evitados (ilustrativo)' },
+        { value: '+100,000', label: 'marcaciones reconciliadas' },
         { value: 'Horas → minutos', label: 'tiempo de revisión' }
       ],
-      challenge: 'El contratista de mayor volumen solicitaba horas extras que no se podían contrastar con la realidad de campo. La revisión manual de marcaciones de molinetes —tres turnos, más de 180,000 registros— no permitía detectar a tiempo las diferencias ni sustentar una conversación con evidencia.',
+      challenge: 'El contratista de mayor volumen solicitaba horas extras que no se podían contrastar con la realidad de campo. La revisión manual de marcaciones de molinetes —tres turnos, más de 100,000 registros— no permitía detectar a tiempo las diferencias ni sustentar una conversación con evidencia.',
       bullets: [
-        'Reconcilié más de 180,000 marcaciones de molinetes de 3 turnos con las horas solicitadas por el contratista de mayor volumen, usando Power Query, Power BI y Python.',
+        'Reconcilié más de 100,000 marcaciones de molinetes de 3 turnos con las horas solicitadas por el contratista de mayor volumen, usando Power Query, Power BI y Python.',
         'Integré, limpié y modelé fuentes con distintos formatos para construir una vista reproducible de horas reales vs. horas solicitadas.',
         'Validé los resultados junto con el contratista, lo que permitió convertir el hallazgo en una decisión con respaldo operativo.',
         'Diseñé la salida en Power BI para que la revisión pasara de horas a minutos y fuera sostenible en el tiempo.'
       ],
-      impact: 'Se evitaron S/ 250,000 en horas extras en 2026 y la revisión dejó de depender de cruces manuales. El análisis se integró a la rutina de control de costos de la unidad.',
+      impact: 'En este ejemplo ilustrativo se evitan S/ 100,000 en horas extras y la revisión dejó de depender de cruces manuales. El análisis se integró a la rutina de control de costos de la unidad.',
       role: 'Practicante de Business Intelligence · Costos y Presupuesto',
       context: 'Unidad minera · Nexa Resources',
       tools: ['Power Query', 'Power BI', 'Python', 'Control de sobretiempos'],
       quote: 'Pregunta de negocio → dato reconciliado → decisión con evidencia.',
       evidence: {
-        status: 'Caso laboral · datos internos no publicables',
+        status: 'Caso laboral · cifras ficticias por confidencialidad',
         note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción metodológica del caso; las marcaciones originales son datos operativos internos.',
         links: [
           { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
@@ -155,24 +150,24 @@ window.PORTFOLIO_DATA = {
       lead: 'Tres tableros en Power BI y Power Pivot que los analistas usan todos los días para controlar presupuesto, costos, horas extras y marcaciones. Sobre esa base se armó el plan de reducción de costos.',
       tags: ['Power BI', 'Power Pivot', 'DAX', 'SAP', 'OPEX / CAPEX'],
       metrics: [
-        { value: '−16%', label: 'reducción de costos' },
-        { value: 'S/ 3–4.5 M', label: 'ahorro total estimado' },
+        { value: '−12%', label: 'reducción (ilustrativa)' },
+        { value: 'S/ 1.5–2 M', label: 'ahorro (ilustrativo)' },
         { value: '3', label: 'dashboards de uso diario' }
       ],
       challenge: 'El control de costos necesitaba una sola capa de verdad: presupuesto, gasto real, horas extras y marcaciones convivían en fuentes y reportes separados. Sin una vista confiable y diaria, detectar desviaciones y sustentar ahorros frente a Finanzas tomaba demasiado tiempo.',
       bullets: [
         'Administré y mantuve 3 dashboards en Power BI y Power Pivot para presupuesto y costos, horas extras y marcaciones diarias de contratistas.',
-        'Controlé el gasto contra el presupuesto (base de S/ 10 millones y US$ 7 millones), analizando tendencias, desviaciones, inductores de costo y oportunidades de ahorro.',
+        'Controlé el gasto contra el presupuesto (base ficticia de S/ 5 millones y US$ 2 millones), analizando tendencias, desviaciones, inductores de costo y oportunidades de ahorro.',
         'Comuniqué hallazgos a jefaturas y Finanzas, y preparé presentaciones para comités de costos y planeamiento.',
         'Formulé el presupuesto anual OPEX y CAPEX y el forecast mensual, y analicé estado de resultados y flujo de caja para medir el ahorro.'
       ],
-      impact: '16 % de reducción de costos y un ahorro total estimado de S/ 3 a 4.5 millones. Los dashboards se convirtieron en la base operativa del plan de reducción.',
+      impact: 'Ejemplo ilustrativo: 12 % de reducción de costos y un ahorro estimado de S/ 1.5 a 2 millones. Los dashboards se convirtieron en la base operativa del plan de reducción.',
       role: 'Practicante de Business Intelligence · Costos y Presupuesto',
       context: 'Unidad minera · Nexa Resources',
       tools: ['Power BI', 'Power Pivot', 'DAX', 'SAP FICO / FM / PS', 'Power Query'],
       quote: 'Una sola capa de verdad para decidir todos los días.',
       evidence: {
-        status: 'Caso laboral · datos internos no publicables',
+        status: 'Caso laboral · cifras ficticias por confidencialidad',
         note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción del caso; presupuestos, costos y dashboards internos no se publican.',
         links: [
           { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
@@ -185,7 +180,7 @@ window.PORTFOLIO_DATA = {
       lead: 'Diseñé e implementé un control que antes no existía: cada salida de almacén pasó a validarse contra costos y valorizaciones.',
       tags: ['Automatización low-code', 'Control de costos', 'Valorización', 'SAP'],
       metrics: [
-        { value: '+S/ 150,000', label: 'evitados' },
+        { value: '+S/ 50,000', label: 'evitados (ilustrativo)' },
         { value: '0 → 1', label: 'control de salidas' },
         { value: 'Automatizado', label: 'proceso recurrente' }
       ],
@@ -195,13 +190,13 @@ window.PORTFOLIO_DATA = {
         'Validé costos y valorizaciones para asegurar que cada salida estuviera correctamente registrada y sustentada.',
         'Integré el control a la rutina de costos, generando alertas tempranas sobre desviaciones.'
       ],
-      impact: 'Más de S/ 150,000 evitados al validar costos y valorizaciones, con un control que antes no existía y que ahora forma parte de la rutina operativa.',
+      impact: 'Más de S/ 50,000 evitados (cifra ilustrativa) al validar costos y valorizaciones, con un control que antes no existía y que ahora forma parte de la rutina operativa.',
       role: 'Practicante de Business Intelligence · Costos y Presupuesto',
       context: 'Unidad minera · Nexa Resources',
       tools: ['Automatización low-code', 'Control de costos', 'Valorización', 'SAP'],
       quote: 'Un buen control no solo detecta: evita que el error llegue al resultado.',
       evidence: {
-        status: 'Caso laboral · datos internos no publicables',
+        status: 'Caso laboral · cifras ficticias por confidencialidad',
         note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción del caso; las salidas de almacén y valorizaciones originales son información interna.',
         links: [
           { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
@@ -211,26 +206,26 @@ window.PORTFOLIO_DATA = {
     },
     etl: {
       num: '04', company: 'Proyecto de datos', year: 'ETL + BI · Suministros', title: 'ETL en Python y Power BI para suministros',
-      lead: 'Unifiqué dos bases de Access con más de 2 millones de filas y las convertí en un modelo de Power BI para monitorear suministros en línea.',
+      lead: 'Unifiqué dos bases de Access con más de 1 millón de filas y las convertí en un modelo de Power BI para monitorear suministros en línea.',
       tags: ['Python', 'Power Query', 'Power BI', 'Access'],
       metrics: [
-        { value: '+2,000,000', label: 'filas procesadas' },
+        { value: '+1,000,000', label: 'filas procesadas' },
         { value: '2 → 1', label: 'bases unificadas' },
         { value: 'En línea', label: 'seguimiento en Power BI' }
       ],
-      challenge: 'La información de suministros de Lima estaba repartida en dos bases de Access con más de dos millones de filas. Consolidarla y depurarla manualmente hacía inviable un seguimiento actualizado.',
+      challenge: 'La información de suministros de Lima estaba repartida en dos bases de Access con más de un millón de filas. Consolidarla y depurarla manualmente hacía inviable un seguimiento actualizado.',
       bullets: [
-        'Unifiqué y depuré 2 bases de Access con más de 2 millones de filas de suministros de Lima usando Python y Power Query.',
+        'Unifiqué y depuré 2 bases de Access con más de 1 millón de filas de suministros de Lima usando Python y Power Query.',
         'Diseñé el modelo de datos en Power BI para monitorear los suministros en línea.',
         'Estandaricé la limpieza y documenté el flujo para que el proceso fuera repetible.'
       ],
-      impact: 'El seguimiento de suministros pasó a un modelo en línea y reproducible, con una base confiable de más de 2 millones de registros.',
+      impact: 'El seguimiento de suministros pasó a un modelo en línea y reproducible, con una base confiable de más de 1 millón de registros.',
       role: 'Analista de datos · ETL y modelado',
       context: 'Datos de suministros · Lima, Perú',
       tools: ['Python', 'pandas', 'Power Query', 'Power BI', 'Access'],
       quote: 'Primero datos confiables. Después, decisiones.',
       evidence: {
-        status: 'Caso laboral · fuentes internas no publicables',
+        status: 'Caso laboral · cifras ficticias por confidencialidad',
         note: 'No hay repositorio público ni dataset abierto de este proyecto. La evidencia disponible es el CV y la descripción del caso; las bases Access originales de suministros no son públicas.',
         links: [
           { label: 'CV (PDF) — experiencia y logros', type: 'file', path: 'CV_Fabian_Urteaga_Ramirez.pdf' },
@@ -270,26 +265,26 @@ window.PORTFOLIO_DATA = {
   },
 
   /* Panel de operación: dos vistas con series ilustrativas etiquetadas en pantalla.
-     Las cifras reales publicadas son las de los casos y tarjetas de impacto. */
+     Todas las cifras son ficticias. */
   panel: {
     months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
     opexCapex: {
       opex: {
         unit: 'S/ M',
-        budget: [0.82, 0.80, 0.85, 0.83, 0.85, 0.84, 0.83, 0.84, 0.83, 0.85, 0.82, 0.84],
-        real: [0.82, 0.78, 0.80, 0.76, 0.74, 0.70, 0.67, 0.66, 0.63, 0.62, 0.61, 0.61]
+        budget: [0.41, 0.40, 0.42, 0.41, 0.42, 0.42, 0.41, 0.42, 0.41, 0.42, 0.41, 0.42],
+        real: [0.41, 0.39, 0.41, 0.39, 0.38, 0.37, 0.35, 0.35, 0.34, 0.34, 0.33, 0.33]
       },
       capex: {
         unit: 'US$ M',
-        budget: [0.60, 0.55, 0.62, 0.58, 0.60, 0.57, 0.55, 0.58, 0.60, 0.62, 0.58, 0.55],
-        real: [0.60, 0.54, 0.60, 0.55, 0.56, 0.52, 0.50, 0.52, 0.53, 0.54, 0.50, 0.48]
+        budget: [0.17, 0.16, 0.18, 0.17, 0.17, 0.16, 0.16, 0.17, 0.17, 0.18, 0.17, 0.16],
+        real: [0.17, 0.15, 0.17, 0.16, 0.16, 0.15, 0.15, 0.15, 0.16, 0.16, 0.15, 0.14]
       }
     },
     overtime: {
       rows: [
-        { turno: 'Turno 1', solicitadas: 59800, validadas: 57300 },
-        { turno: 'Turno 2', solicitadas: 61200, validadas: 58900 },
-        { turno: 'Turno 3', solicitadas: 59000, validadas: 56600 }
+        { turno: 'Turno 1', solicitadas: 33200, validadas: 31800 },
+        { turno: 'Turno 2', solicitadas: 34000, validadas: 32700 },
+        { turno: 'Turno 3', solicitadas: 32800, validadas: 31400 }
       ]
     }
   }
