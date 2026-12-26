@@ -52,6 +52,11 @@
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="assets/css/panel.css">
   <link rel="stylesheet" href="assets/css/lab.css">
+  <style>
+    .preloader,.footer__tour,.cursor,.cursor-ring,.grain{display:none!important}
+    .modal__backdrop,.modal__dialog{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+    .data-note{font-size:.8rem;opacity:.7;max-width:52ch;margin:0 0 1.25rem}
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,11 +124,11 @@
     </a>
 
     <nav class="desktop-nav" aria-label="Navegación principal">
-      <a href="#perfil" data-nav>Perfil</a>
-      <a href="#impacto" data-nav>Impacto</a>
       <a href="#proyectos" data-nav>Proyectos</a>
       <a href="#experiencia" data-nav>Experiencia</a>
+      <a href="#perfil" data-nav>Perfil</a>
       <a href="#stack" data-nav>Stack</a>
+      <a href="#impacto" data-nav>Demo</a>
     </nav>
 
     <div class="header-actions">
@@ -173,11 +178,11 @@
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav class="mobile-menu__nav" aria-label="Navegación móvil">
       <a href="#inicio"><span class="mono">00</span> Inicio</a>
-      <a href="#impacto"><span class="mono">01</span> Impacto</a>
-      <a href="#perfil"><span class="mono">02</span> Perfil</a>
-      <a href="#proyectos"><span class="mono">03</span> Proyectos</a>
-      <a href="#experiencia"><span class="mono">04</span> Experiencia</a>
-      <a href="#stack"><span class="mono">05</span> Stack</a>
+      <a href="#proyectos"><span class="mono">01</span> Proyectos</a>
+      <a href="#experiencia"><span class="mono">02</span> Experiencia</a>
+      <a href="#perfil"><span class="mono">03</span> Perfil</a>
+      <a href="#stack"><span class="mono">04</span> Stack</a>
+      <a href="#impacto"><span class="mono">05</span> Demo</a>
       <a href="#contacto"><span class="mono">06</span> Contacto</a>
     </nav>
     <div class="mobile-menu__foot">
@@ -217,6 +222,7 @@
             Business Intelligence, control de costos y presupuestos. Convierto información de operaciones
             mineras en decisiones que se ven en el resultado.
           </p>
+          <p class="data-note">Por confidencialidad, las cifras de este portafolio sobre proyectos laborales son ficticias e ilustrativas: no son datos ni resultados de ninguna empresa.</p>
 
           <div class="hero__cta">
             <a href="#proyectos" class="btn btn--lime btn--lg magnetic">
@@ -243,26 +249,26 @@
 
         <div class="hero__visual" id="heroVisual">
           <div class="hero__orbit" aria-hidden="true"></div>
-          <div class="cockpit" id="cockpit" role="img" aria-label="Vista previa de dashboard: ahorro estimado de 3 a 4.5 millones de soles, reducción de costos de 16 por ciento, más de 180 mil marcaciones procesadas y reportes reducidos de 4 horas a 20 minutos.">
+          <div class="cockpit" id="cockpit" role="img" aria-label="Dashboard ilustrativo con cifras ficticias: ahorro de 1.5 a 2 millones de soles, reducción de costos de 12 por ciento, más de 100 mil marcaciones y reportes reducidos de 4 horas a 30 minutos.">
             <div class="cockpit__top">
               <span class="cockpit__file">
                 <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="mono">control_costos.pbix</span>
               </span>
-              <span class="live-tag"><i></i> En vivo</span>
+              <span class="live-tag"><i></i> Ilustrativo</span>
             </div>
 
             <div class="cockpit__head">
               <div>
-                <span class="cockpit__label mono">Ahorro estimado · 2026</span>
+                <span class="cockpit__label mono">Ahorro · escenario ficticio</span>
                 <div class="cockpit__big">
                   <span class="cockpit__currency">S/</span>
-                  <span data-counter="3" data-decimals="1">3.0</span><span class="cockpit__dash">–</span><span data-counter="4.5" data-decimals="1">4.5</span>
+                  <span data-counter="1.5" data-decimals="1">1.5</span><span class="cockpit__dash">–</span><span data-counter="2" data-decimals="1">2.0</span>
                   <span class="cockpit__unit">M</span>
                 </div>
               </div>
               <div class="delta-chip">
-                <span>↓ 16%</span>
+                <span>↓ 12%</span>
                 <small>costos</small>
               </div>
             </div>
@@ -287,11 +293,11 @@
             <div class="cockpit__foot" aria-hidden="true">
               <div class="mini-kpi">
                 <span class="mono">Marcaciones procesadas</span>
-                <strong><span data-counter="180000">180,000</span>+</strong>
+                <strong><span data-counter="100000">100,000</span>+</strong>
               </div>
               <div class="mini-kpi">
                 <span class="mono">Reportes de control</span>
-                <strong>4h <em>→</em> 20min</strong>
+                <strong>4h <em>→</em> 30min</strong>
               </div>
             </div>
           </div>
@@ -301,8 +307,8 @@
               <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
             </span>
             <div>
-              <small class="mono">Horas extras evitadas</small>
-              <strong>S/ 250,000</strong>
+              <small class="mono">Horas extras · ejemplo</small>
+              <strong>S/ 100,000</strong>
             </div>
           </div>
 
@@ -322,7 +328,7 @@
       </div>
 
       <div class="hero__bottom container">
-        <a href="#impacto" class="scroll-cue">
+        <a href="#proyectos" class="scroll-cue">
           <span class="scroll-cue__line"><i></i></span>
           Desliza para explorar
         </a>
@@ -338,318 +344,15 @@
       </div>
     </div>
 
-    <!-- ================= IMPACTO ================= -->
-    <section class="impact section section--paper" id="impacto" aria-labelledby="impactTitle">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow eyebrow--dark" data-reveal><span>01</span> Impacto</p>
-            <h2 class="display" id="impactTitle" data-reveal>
-              El dashboard es el medio.<br>
-              <em class="serif">El resultado es el fin.</em>
-            </h2>
-          </div>
-          <p class="section-head__lead" data-reveal style="--delay:.1s">
-            No colecciono reportes: construyo herramientas que se usan todos los días
-            y que mueven decisiones de negocio. Estos son algunos números que salieron de ese trabajo.
-          </p>
-        </div>
-
-        <div class="impact-grid">
-          <article class="impact-card impact-card--xl" data-reveal>
-            <div class="impact-card__top">
-              <span class="mono">01 / Reducción de costos</span>
-              <span class="tag tag--light">Nexa Resources</span>
-            </div>
-            <div class="impact-card__num">
-              <span class="num-sign">−</span><span data-counter="16">16</span><sup>%</sup>
-            </div>
-            <p class="impact-card__text">
-              de reducción de costos, sustentada en el plan construido sobre
-              <strong>3 dashboards de uso diario</strong>.
-            </p>
-            <div class="impact-chart" aria-hidden="true">
-              <svg viewBox="0 0 520 130">
-                <defs>
-                  <linearGradient id="areaLime" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0a0d12" stop-opacity=".16"/>
-                    <stop offset="100%" stop-color="#0a0d12" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="22" x2="520" y2="22" class="chart-budget-line"/>
-                <text x="8" y="15" class="chart-label">Presupuesto base</text>
-                <path class="chart-area" d="M0,34 C60,34 90,42 150,52 S250,66 310,84 S410,104 460,108 S500,112 520,114 L520,130 L0,130 Z" fill="url(#areaLime)"/>
-                <path class="chart-path" d="M0,34 C60,34 90,42 150,52 S250,66 310,84 S410,104 460,108 S500,112 520,114"/>
-                <circle class="chart-dot" cx="520" cy="114" r="5"/>
-                <circle class="chart-dot-ring" cx="520" cy="114" r="11"/>
-              </svg>
-            </div>
-          </article>
-
-          <article class="impact-card impact-card--lime" data-reveal style="--delay:.08s">
-            <div class="impact-card__top">
-              <span class="mono">02 / Ahorro estimado</span>
-              <span class="impact-card__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 8v11H8"/></svg>
-              </span>
-            </div>
-            <div class="impact-card__num impact-card__num--sm">
-              <span class="num-currency">S/</span>
-              <span data-counter="3" data-decimals="1">3.0</span><span class="num-dash">–</span><span data-counter="4.5" data-decimals="1">4.5</span><sup>M</sup>
-            </div>
-            <p class="impact-card__text">
-              de ahorro total estimado en 2026 al integrar presupuesto, costos,
-              horas extras y marcaciones en una sola capa de verdad.
-            </p>
-            <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-          </article>
-
-          <article class="impact-card impact-card--dark" data-reveal>
-            <div class="impact-card__top">
-              <span class="mono">03 / Sobretiempos</span>
-              <span class="tag">Power BI + Python</span>
-            </div>
-            <div class="impact-card__num impact-card__num--sm">
-              <span class="num-currency">S/</span><span data-counter="250">250</span><span class="num-k">K</span>
-            </div>
-            <p class="impact-card__text">
-              evitados en 2026 al reconciliar <strong>+180,000 marcaciones</strong> de molinetes
-              con las horas solicitadas por el contratista de mayor volumen.
-            </p>
-            <div class="shift-row">
-              <span class="shift-chip">Turno 1</span>
-              <span class="shift-chip">Turno 2</span>
-              <span class="shift-chip">Turno 3</span>
-              <span class="shift-stamp">de horas a minutos</span>
-            </div>
-          </article>
-
-          <article class="impact-card impact-card--outline" data-reveal style="--delay:.08s">
-            <div class="impact-card__top">
-              <span class="mono">04 / Eficiencia operativa</span>
-              <span class="tag tag--light">Automatización</span>
-            </div>
-            <div class="impact-card__num impact-card__num--time">
-              <span data-counter="4">4</span><small>h</small>
-              <span class="num-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
-              </span>
-              <span data-counter="20">20</span><small>min</small>
-            </div>
-            <p class="impact-card__text">
-              para los reportes de control de costos que llegan a gerencia, jefaturas y comités.
-              Automatizados con Power Query, Power Apps y Power Automate.
-            </p>
-            <div class="timebar" aria-hidden="true">
-              <span class="timebar__before">Antes · 4 horas</span>
-              <span class="timebar__after">Ahora · 20 min</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Panel de operación: OPEX/CAPEX y sobretiempos -->
-        <article class="datapanel" id="datapanel" data-reveal aria-labelledby="panelTitle">
-          <header class="datapanel__head">
-            <div>
-              <p class="eyebrow datapanel__eyebrow"><span>Panel</span> Operación minera</p>
-              <h3 class="datapanel__title" id="panelTitle">Los números, <em class="serif">en contexto.</em></h3>
-            </div>
-            <p class="datapanel__lead">
-              Dos vistas para leer la operación: ejecución OPEX/CAPEX y control de sobretiempos.
-              Series ilustrativas etiquetadas; las cifras verificadas están en los casos y en los repositorios.
-            </p>
-          </header>
-          <div class="datapanel__tabs" role="tablist" aria-label="Vistas del panel de operación">
-            <button type="button" class="datapanel__tab" role="tab" id="dp-tab-opex" aria-controls="panelStage" aria-selected="true" data-panel-tab="opex">OPEX / CAPEX</button>
-            <button type="button" class="datapanel__tab" role="tab" id="dp-tab-sobretiempos" aria-controls="panelStage" aria-selected="false" tabindex="-1" data-panel-tab="sobretiempos">Sobretiempos</button>
-          </div>
-          <div class="datapanel__kpis" id="panelKpis"></div>
-          <div class="datapanel__stage" id="panelStage" role="tabpanel" aria-labelledby="dp-tab-opex">
-            <div class="datapanel__chartwrap">
-              <div class="datapanel__charthead" id="panelChartHead"></div>
-              <div class="datapanel__chart" id="panelChart"></div>
-              <div class="datapanel__tip" id="panelTip" aria-hidden="true"></div>
-              <details class="dp-datatable" id="panelTable"></details>
-            </div>
-            <aside class="datapanel__side">
-              <p class="datapanel__reading" id="panelReading"></p>
-              <div class="datapanel__meta" id="panelMeta"></div>
-            </aside>
-          </div>
-          <p class="datapanel__note mono">Series mensuales y distribuciones ilustrativas, construidas a partir de las cifras publicadas. No son datos reales ni proyecciones y no exponen datos sensibles de la operación.</p>
-        </article>
-
-        <!-- Mini-demo: presupuesto vs. real -->
-        <div class="budget-demo" id="demo" data-reveal aria-labelledby="demoTitle">
-          <div class="budget-demo__intro">
-            <p class="eyebrow eyebrow--dark"><span>Demo</span> Presupuesto vs. real</p>
-            <h3 class="budget-demo__title" id="demoTitle">Mueve los supuestos.<br><em class="serif">Mira el ahorro.</em></h3>
-            <p class="budget-demo__text">
-              Simulación ilustrativa de cómo el control de marcaciones cambia el gasto real frente al presupuesto.
-              Elige un escenario o ajusta los tres controles y observa el efecto en el resultado.
-            </p>
-            <div class="demo-scenarios" data-demo-scenarios>
-              <span class="demo-scenarios__label mono">Escenario</span>
-              <div class="demo-scenarios__presets" role="group" aria-label="Escenarios predefinidos de la simulación">
-                <button type="button" class="demo-scenario is-active" data-demo-scenario="base" aria-pressed="true">Base</button>
-                <button type="button" class="demo-scenario" data-demo-scenario="optimista" aria-pressed="false">Optimista</button>
-                <button type="button" class="demo-scenario" data-demo-scenario="crisis" aria-pressed="false">Crisis</button>
-              </div>
-              <span class="demo-scenarios__state mono" id="demoScenarioState" role="status" aria-live="polite">Escenario base</span>
-            </div>
-            <div class="budget-demo__controls">
-              <label class="demo-control" for="demoBudget">
-                <span class="demo-control__top"><span>Presupuesto base</span><output id="demoBudgetOut" for="demoBudget">S/ 10.0 M</output></span>
-                <input type="range" id="demoBudget" min="6" max="16" step="0.5" value="10" aria-describedby="demoFormula">
-              </label>
-              <label class="demo-control" for="demoOvertime">
-                <span class="demo-control__top"><span>Sobrecostos por horas extras</span><output id="demoOvertimeOut" for="demoOvertime">12%</output></span>
-                <input type="range" id="demoOvertime" min="0" max="25" step="1" value="12" aria-describedby="demoFormula">
-              </label>
-              <label class="demo-control" for="demoControlRate">
-                <span class="demo-control__top"><span>Control de marcaciones</span><output id="demoControlRateOut" for="demoControlRate">60%</output></span>
-                <input type="range" id="demoControlRate" min="0" max="100" step="5" value="60" aria-describedby="demoFormula">
-              </label>
-            </div>
-            <p class="budget-demo__formula mono" id="demoFormula">Modelo ilustrativo: real = presupuesto + sobrecostos × (1 − control). No es una cifra oficial.</p>
-            <div class="demo-actions" data-demo-actions>
-              <button type="button" class="demo-action" id="demoCopyLink" data-demo-copy>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>
-                <span>Copiar enlace del escenario</span>
-              </button>
-              <button type="button" class="demo-action" id="demoReset" data-demo-reset>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 15a7.5 7.5 0 0 0 12.4 2.4M18.5 9A7.5 7.5 0 0 0 6.1 6.6"/></svg>
-                <span>Restaurar supuestos</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="budget-demo__board">
-            <div class="budget-demo__bars" role="img" aria-label="Comparación visual entre presupuesto, real sin control y real con control">
-              <div class="demo-bar" style="--h:80%">
-                <span class="demo-bar__value" id="demoBarBudget">S/ 10.0 M</span>
-                <span class="demo-bar__track"><i class="demo-bar__fill demo-bar__fill--budget"></i></span>
-                <span class="demo-bar__label mono">Presupuesto</span>
-              </div>
-              <div class="demo-bar" id="demoBarNoControlWrap" style="--h:89.6%">
-                <span class="demo-bar__value" id="demoBarNoControl">S/ 11.2 M</span>
-                <span class="demo-bar__track"><i class="demo-bar__fill demo-bar__fill--muted"></i></span>
-                <span class="demo-bar__label mono">Sin control</span>
-              </div>
-              <div class="demo-bar" id="demoBarWithControlWrap" style="--h:83.8%">
-                <span class="demo-bar__value" id="demoBarWithControl">S/ 10.5 M</span>
-                <span class="demo-bar__track"><i class="demo-bar__fill demo-bar__fill--accent"></i></span>
-                <span class="demo-bar__label mono">Con control</span>
-              </div>
-            </div>
-            <div class="budget-demo__results" aria-live="polite">
-              <div class="demo-result">
-                <span class="mono">Ahorro estimado</span>
-                <strong id="demoSaving">S/ 0.72 M</strong>
-                <small>por el control de marcaciones</small>
-              </div>
-              <div class="demo-result demo-result--delta">
-                <span class="mono">Desviación final</span>
-                <strong id="demoDrift">+4.8%</strong>
-                <small>sobre el presupuesto</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PERFIL ================= -->
-    <section class="profile section" id="perfil" aria-labelledby="profileTitle">
-      <div class="container">
-        <div class="section-head section-head--dark">
-          <div>
-            <p class="eyebrow" data-reveal><span>02</span> Perfil</p>
-            <h2 class="display" id="profileTitle" data-reveal>
-              Pienso como analista.<br>
-              <em class="serif">Decido como negocio.</em>
-            </h2>
-          </div>
-          <p class="section-head__lead" data-reveal style="--delay:.1s">
-            Ingeniero Industrial (décimo superior, UTP) con diplomado en Analítica de Datos (ESAN)
-            y dos años y medio conectando operaciones, finanzas y datos en minería y servicios.
-          </p>
-        </div>
-
-        <div class="profile__layout">
-          <aside class="profile__aside" data-reveal>
-            <figure class="profile-card">
-              <div class="profile-card__photo">
-                <img src="assets/img/fabian-urteaga.jpg" alt="Retrato de Fabian Urteaga Ramírez" width="400" height="400" loading="lazy" decoding="async">
-              </div>
-              <figcaption>
-                <strong>Fabian Urteaga Ramírez</strong>
-                <span class="profile-card__role">Analista de Datos · Control de Costos y Presupuestos · Business Intelligence</span>
-                <span class="profile-card__meta mono"><i></i> Lima, Perú · Disponible</span>
-              </figcaption>
-            </figure>
-            <div class="profile__quote">
-              <span class="quote-mark" aria-hidden="true">“</span>
-              <p>No se trata de tener más datos. Se trata de hacer <em>mejores preguntas</em> y convertir las respuestas en acciones.</p>
-            </div>
-            <dl class="profile__facts">
-              <div><dt class="mono">Base</dt><dd>Lima, Perú</dd></div>
-              <div><dt class="mono">Disponibilidad</dt><dd>Campamento minero · 8×6, 4×3, 14×7 u otros sistemas · Remoto</dd></div>
-              <div><dt class="mono">Idiomas</dt><dd>Español nativo · Inglés avanzado</dd></div>
-              <div><dt class="mono">Formación</dt><dd>Ing. Industrial · Diplomado en Analítica de Datos</dd></div>
-            </dl>
-          </aside>
-
-          <div class="pipeline" id="pipeline" data-reveal style="--delay:.12s">
-            <p class="pipeline__hint mono">[ Selecciona una etapa para explorar ]</p>
-            <div class="pipeline__steps" role="tablist" aria-label="Etapas de mi proceso de trabajo">
-              <button class="pipe-step is-active" id="pipe-tab-0" type="button" role="tab" aria-selected="true" aria-controls="pipe-panel" tabindex="0" data-step="0">
-                <span class="pipe-step__num mono">01</span>
-                <span class="pipe-step__name">Integrar</span>
-                <span class="pipe-step__line" aria-hidden="true"></span>
-              </button>
-              <button class="pipe-step" id="pipe-tab-1" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="1">
-                <span class="pipe-step__num mono">02</span>
-                <span class="pipe-step__name">Modelar</span>
-                <span class="pipe-step__line" aria-hidden="true"></span>
-              </button>
-              <button class="pipe-step" id="pipe-tab-2" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="2">
-                <span class="pipe-step__num mono">03</span>
-                <span class="pipe-step__name">Analizar</span>
-                <span class="pipe-step__line" aria-hidden="true"></span>
-              </button>
-              <button class="pipe-step" id="pipe-tab-3" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="3">
-                <span class="pipe-step__num mono">04</span>
-                <span class="pipe-step__name">Decidir</span>
-                <span class="pipe-step__line" aria-hidden="true"></span>
-              </button>
-            </div>
-
-            <div class="pipeline__panel" id="pipe-panel" role="tabpanel" aria-labelledby="pipe-tab-0" tabindex="0">
-              <div class="pipe-panel__content" id="pipeContent">
-                <span class="pipe-panel__kicker mono">ETAPA 01 / 04</span>
-                <h3>Integrar</h3>
-                <p>Reúno y depuro datos que viven en distintos sistemas: SAP, Access, Excel, cubos y bases SQL. Si el dato no es confiable, ninguna decisión aguas abajo lo será.</p>
-                <div class="chip-row">
-                  <span class="chip">Power Query</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">SAP</span>
-                </div>
-              </div>
-              <div class="pipe-panel__viz" id="pipeViz" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= PROYECTOS ================= -->
     <section class="projects section section--paper" id="proyectos" aria-labelledby="projectsTitle">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow eyebrow--dark" data-reveal><span>03</span> Casos de estudio</p>
+            <p class="eyebrow eyebrow--dark" data-reveal><span>01</span> Casos de estudio</p>
             <h2 class="display" id="projectsTitle" data-reveal>
               Proyectos que<br>
-              <em class="serif">pasaron a producción.</em>
+              <em class="serif">nacen del negocio.</em>
             </h2>
           </div>
           <p class="section-head__lead" data-reveal style="--delay:.1s">
@@ -676,7 +379,7 @@
                   <span class="match__ring"></span>
                   <span class="match__ring match__ring--2"></span>
                   <span class="mono">COINCIDENCIAS</span>
-                  <strong><span data-counter="180000">180,000</span>+</strong>
+                  <strong><span data-counter="100000">100,000</span>+</strong>
                   <small>registros reconciliados</small>
                 </div>
                 <div class="match__col match__col--right">
@@ -685,7 +388,7 @@
                 </div>
               </div>
               <div class="match__foot">
-                <span class="match__saved"><small class="mono">EVITADOS EN 2026</small><strong>S/ 250,000</strong></span>
+                <span class="match__saved"><small class="mono">EJEMPLO ILUSTRATIVO</small><strong>S/ 100,000</strong></span>
                 <span class="match__time"><small class="mono">TIEMPO DE REVISIÓN</small><strong>Horas <em>→</em> minutos</strong></span>
               </div>
             </div>
@@ -694,7 +397,7 @@
               <h3>Control de sobretiempos de contratistas</h3>
               <p>Convertí una pregunta de negocio en un análisis reproducible: ¿se están pagando horas extras que no corresponden?</p>
               <div class="project__bottom">
-                <span class="project__result"><span class="serif">S/</span> 250,000 <small>evitados en 2026</small></span>
+                <span class="project__result"><span class="serif">S/</span> 100,000 <small>cifra ilustrativa</small></span>
                 <span class="project__cta">Ver caso completo
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
                 </span>
@@ -709,9 +412,9 @@
               <div class="mini-dash">
                 <div class="mini-dash__top">
                   <span class="mono">CONTROL DE COSTOS</span>
-                  <span class="mini-dash__pill">−16%</span>
+                  <span class="mini-dash__pill">−12%</span>
                 </div>
-                <div class="mini-dash__value"><span>S/ 10 M</span><small>base presupuesto</small><span class="mini-dash__plus">+</span><span>US$ 7 M</span></div>
+                <div class="mini-dash__value"><span>S/ 5 M</span><small>base ficticia</small><span class="mini-dash__plus">+</span><span>US$ 2 M</span></div>
                 <div class="mini-dash__bars">
                   <i style="--h:92%"></i><i style="--h:86%"></i><i style="--h:78%"></i><i style="--h:74%"></i><i style="--h:66%"></i><i style="--h:61%"></i><i style="--h:57%"></i><i style="--h:52%"></i>
                 </div>
@@ -723,7 +426,7 @@
               <h3>Plan de reducción de costos con 3 dashboards</h3>
               <p>Tres tableros de uso diario para controlar presupuesto, costos, horas extras y marcaciones.</p>
               <div class="project__bottom">
-                <span class="project__result"><span class="serif">−</span>16% <small>en costos</small></span>
+                <span class="project__result"><span class="serif">−</span>12% <small>ilustrativo</small></span>
                 <span class="project__cta">Ver caso
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
                 </span>
@@ -745,8 +448,8 @@
                 <span class="warehouse__scan"></span>
                 <div class="warehouse__tag">
                   <span class="mono">SALIDAS VALIDADAS</span>
-                  <strong>S/ 150,000+</strong>
-                  <small>evitados</small>
+                  <strong>S/ 50,000+</strong>
+                  <small>ilustrativo</small>
                 </div>
               </div>
             </div>
@@ -755,7 +458,7 @@
               <h3>Control automatizado de salidas de almacén</h3>
               <p>Diseñé e implementé el control que antes no existía: cada salida validada contra costos y valorizaciones.</p>
               <div class="project__bottom">
-                <span class="project__result">+<span class="serif">S/</span> 150,000 <small>evitados</small></span>
+                <span class="project__result">+<span class="serif">S/</span> 50,000 <small>cifra ilustrativa</small></span>
                 <span class="project__cta">Ver caso
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
                 </span>
@@ -775,7 +478,7 @@
                 <div class="etl__flow"><span></span><span></span><span></span></div>
                 <div class="etl__core">
                   <span class="mono">ETL</span>
-                  <strong>2M+</strong>
+                  <strong>1M+</strong>
                   <small>filas unificadas</small>
                 </div>
                 <div class="etl__flow etl__flow--right"><span></span><span></span><span></span></div>
@@ -789,9 +492,9 @@
             <div class="project__body">
               <div class="project__meta mono"><span>04 · Datos de suministros</span><span>Python · Power Query · Power BI</span></div>
               <h3>ETL en Python y Power BI para suministros</h3>
-              <p>Unifiqué dos bases de Access con más de 2 millones de filas y las convertí en un modelo de seguimiento en línea.</p>
+              <p>Unifiqué dos bases de Access con más de 1 millón de filas (cifra ilustrativa) y las convertí en un modelo de seguimiento en línea.</p>
               <div class="project__bottom">
-                <span class="project__result">2M+ <small>filas procesadas</small></span>
+                <span class="project__result">1M+ <small>filas (ilustrativo)</small></span>
                 <span class="project__cta">Ver caso
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
                 </span>
@@ -839,7 +542,7 @@
           </article>
         </div>
 
-        <p class="projects__note" data-reveal>* Resultados corresponden a proyectos desarrollados en Nexa Resources. Los datos sensibles han sido omitidos o generalizados.</p>
+        <p class="projects__note" data-reveal>* Las cifras de estos casos son ficticias y solo ilustran el tipo de análisis. Los datos reales son confidenciales.</p>
 
         <!-- GitHub: repositorios abiertos -->
         <div class="gh" id="github" data-reveal>
@@ -960,7 +663,7 @@
       <div class="container">
         <div class="section-head section-head--dark">
           <div>
-            <p class="eyebrow" data-reveal><span>04</span> Trayectoria</p>
+            <p class="eyebrow" data-reveal><span>02</span> Trayectoria</p>
             <h2 class="display" id="expTitle" data-reveal>
               De la operación<br>
               <em class="serif">a la estrategia.</em>
@@ -1024,12 +727,94 @@
               <p class="exp-detail__summary">Administro dashboards de uso diario, controlo el gasto frente al presupuesto y convierto hallazgos en decisiones de ahorro para la unidad minera.</p>
               <ul class="exp-detail__list">
                 <li>Administro y mantengo 3 dashboards en Power BI y Power Pivot (presupuesto y costos, horas extras y marcaciones diarias de contratistas) que los analistas usan todos los días.</li>
-                <li>Reconcilié +180,000 marcaciones de molinetes de 3 turnos con las horas solicitadas por el contratista de mayor volumen (Power Query, Power BI y Python), con validación con el contratista.</li>
-                <li>Controlo el gasto diario contra el presupuesto (base de S/ 10 M y US$ 7 M): tendencias, desviaciones, inductores de costo y oportunidades de ahorro.</li>
+                <li>Reconcilié +100,000 marcaciones (cifra ilustrativa) de molinetes de 3 turnos con las horas solicitadas por el contratista de mayor volumen (Power Query, Power BI y Python), con validación con el contratista.</li>
+                <li>Controlo el gasto diario contra el presupuesto (base ficticia de S/ 5 M y US$ 2 M): tendencias, desviaciones, inductores de costo y oportunidades de ahorro.</li>
               </ul>
               <div class="exp-detail__tags">
                 <span class="chip chip--dark">Power BI</span><span class="chip chip--dark">Power Pivot</span><span class="chip chip--dark">SAP</span><span class="chip chip--dark">Python</span><span class="chip chip--dark">Power Query</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PERFIL ================= -->
+    <section class="profile section" id="perfil" aria-labelledby="profileTitle">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow" data-reveal><span>03</span> Perfil</p>
+            <h2 class="display" id="profileTitle" data-reveal>
+              Pienso como analista.<br>
+              <em class="serif">Decido como negocio.</em>
+            </h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.1s">
+            Ingeniero Industrial (décimo superior, UTP) con diplomado en Analítica de Datos (ESAN)
+            y dos años y medio conectando operaciones, finanzas y datos en minería y servicios.
+          </p>
+        </div>
+
+        <div class="profile__layout">
+          <aside class="profile__aside" data-reveal>
+            <figure class="profile-card">
+              <div class="profile-card__photo">
+                <img src="assets/img/fabian-urteaga.jpg" alt="Retrato de Fabian Urteaga Ramírez" width="400" height="400" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <strong>Fabian Urteaga Ramírez</strong>
+                <span class="profile-card__role">Analista de Datos · Control de Costos y Presupuestos · Business Intelligence</span>
+                <span class="profile-card__meta mono"><i></i> Lima, Perú · Disponible</span>
+              </figcaption>
+            </figure>
+            <div class="profile__quote">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>No se trata de tener más datos. Se trata de hacer <em>mejores preguntas</em> y convertir las respuestas en acciones.</p>
+            </div>
+            <dl class="profile__facts">
+              <div><dt class="mono">Base</dt><dd>Lima, Perú</dd></div>
+              <div><dt class="mono">Disponibilidad</dt><dd>Campamento minero · 8×6, 4×3, 14×7 u otros sistemas · Remoto</dd></div>
+              <div><dt class="mono">Idiomas</dt><dd>Español nativo · Inglés avanzado</dd></div>
+              <div><dt class="mono">Formación</dt><dd>Ing. Industrial · Diplomado en Analítica de Datos</dd></div>
+            </dl>
+          </aside>
+
+          <div class="pipeline" id="pipeline" data-reveal style="--delay:.12s">
+            <p class="pipeline__hint mono">[ Selecciona una etapa para explorar ]</p>
+            <div class="pipeline__steps" role="tablist" aria-label="Etapas de mi proceso de trabajo">
+              <button class="pipe-step is-active" id="pipe-tab-0" type="button" role="tab" aria-selected="true" aria-controls="pipe-panel" tabindex="0" data-step="0">
+                <span class="pipe-step__num mono">01</span>
+                <span class="pipe-step__name">Integrar</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+              <button class="pipe-step" id="pipe-tab-1" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="1">
+                <span class="pipe-step__num mono">02</span>
+                <span class="pipe-step__name">Modelar</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+              <button class="pipe-step" id="pipe-tab-2" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="2">
+                <span class="pipe-step__num mono">03</span>
+                <span class="pipe-step__name">Analizar</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+              <button class="pipe-step" id="pipe-tab-3" type="button" role="tab" aria-selected="false" aria-controls="pipe-panel" tabindex="-1" data-step="3">
+                <span class="pipe-step__num mono">04</span>
+                <span class="pipe-step__name">Decidir</span>
+                <span class="pipe-step__line" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="pipeline__panel" id="pipe-panel" role="tabpanel" aria-labelledby="pipe-tab-0" tabindex="0">
+              <div class="pipe-panel__content" id="pipeContent">
+                <span class="pipe-panel__kicker mono">ETAPA 01 / 04</span>
+                <h3>Integrar</h3>
+                <p>Reúno y depuro datos que viven en distintos sistemas: SAP, Access, Excel, cubos y bases SQL. Si el dato no es confiable, ninguna decisión aguas abajo lo será.</p>
+                <div class="chip-row">
+                  <span class="chip">Power Query</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">SAP</span>
+                </div>
+              </div>
+              <div class="pipe-panel__viz" id="pipeViz" aria-hidden="true"></div>
             </div>
           </div>
         </div>
@@ -1041,7 +826,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow eyebrow--dark" data-reveal><span>05</span> Stack &amp; formación</p>
+            <p class="eyebrow eyebrow--dark" data-reveal><span>04</span> Stack &amp; formación</p>
             <h2 class="display" id="stackTitle" data-reveal>
               Herramientas para<br>
               <em class="serif">todo el ciclo del dato.</em>
@@ -1186,6 +971,134 @@
                   <li class="cert-item"><span class="cert-name">Scrum Foundation Professional Certification (SFPC™)</span><span class="cert-issuer">CertiProf</span></li>
                 </ul>
               </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEMO ================= -->
+    <section class="impact section section--paper" id="impacto" aria-labelledby="impactTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal><span>05</span> Demo</p>
+            <h2 class="display" id="impactTitle" data-reveal>
+              Explora cómo<br>
+              <em class="serif">analizo.</em>
+            </h2>
+          </div>
+          <p class="section-head__lead" data-reveal style="--delay:.1s">
+            Panel y simulador interactivos con datos ficticios.
+          </p>
+        </div>
+
+        <!-- Panel de operación: OPEX/CAPEX y sobretiempos -->
+        <article class="datapanel" id="datapanel" data-reveal aria-labelledby="panelTitle">
+          <header class="datapanel__head">
+            <div>
+              <p class="eyebrow datapanel__eyebrow"><span>Panel</span> Operación minera</p>
+              <h3 class="datapanel__title" id="panelTitle">Los números, <em class="serif">en contexto.</em></h3>
+            </div>
+            <p class="datapanel__lead">
+              Dos vistas para leer la operación: ejecución OPEX/CAPEX y control de sobretiempos.
+              Series ilustrativas etiquetadas; los repositorios usan datos públicos o sintéticos.
+            </p>
+          </header>
+          <div class="datapanel__tabs" role="tablist" aria-label="Vistas del panel de operación">
+            <button type="button" class="datapanel__tab" role="tab" id="dp-tab-opex" aria-controls="panelStage" aria-selected="true" data-panel-tab="opex">OPEX / CAPEX</button>
+            <button type="button" class="datapanel__tab" role="tab" id="dp-tab-sobretiempos" aria-controls="panelStage" aria-selected="false" tabindex="-1" data-panel-tab="sobretiempos">Sobretiempos</button>
+          </div>
+          <div class="datapanel__kpis" id="panelKpis"></div>
+          <div class="datapanel__stage" id="panelStage" role="tabpanel" aria-labelledby="dp-tab-opex">
+            <div class="datapanel__chartwrap">
+              <div class="datapanel__charthead" id="panelChartHead"></div>
+              <div class="datapanel__chart" id="panelChart"></div>
+              <div class="datapanel__tip" id="panelTip" aria-hidden="true"></div>
+              <details class="dp-datatable" id="panelTable"></details>
+            </div>
+            <aside class="datapanel__side">
+              <p class="datapanel__reading" id="panelReading"></p>
+              <div class="datapanel__meta" id="panelMeta"></div>
+            </aside>
+          </div>
+          <p class="datapanel__note mono">Series mensuales y distribuciones ilustrativas, creadas con fines demostrativos. No son datos reales ni proyecciones y no exponen datos sensibles de la operación.</p>
+        </article>
+
+        <!-- Mini-demo: presupuesto vs. real -->
+        <div class="budget-demo" id="demo" data-reveal aria-labelledby="demoTitle">
+          <div class="budget-demo__intro">
+            <p class="eyebrow eyebrow--dark"><span>Demo</span> Presupuesto vs. real</p>
+            <h3 class="budget-demo__title" id="demoTitle">Mueve los supuestos.<br><em class="serif">Mira el ahorro.</em></h3>
+            <p class="budget-demo__text">
+              Simulación ilustrativa de cómo el control de marcaciones cambia el gasto real frente al presupuesto.
+              Elige un escenario o ajusta los tres controles y observa el efecto en el resultado.
+            </p>
+            <div class="demo-scenarios" data-demo-scenarios>
+              <span class="demo-scenarios__label mono">Escenario</span>
+              <div class="demo-scenarios__presets" role="group" aria-label="Escenarios predefinidos de la simulación">
+                <button type="button" class="demo-scenario is-active" data-demo-scenario="base" aria-pressed="true">Base</button>
+                <button type="button" class="demo-scenario" data-demo-scenario="optimista" aria-pressed="false">Optimista</button>
+                <button type="button" class="demo-scenario" data-demo-scenario="crisis" aria-pressed="false">Crisis</button>
+              </div>
+              <span class="demo-scenarios__state mono" id="demoScenarioState" role="status" aria-live="polite">Escenario base</span>
+            </div>
+            <div class="budget-demo__controls">
+              <label class="demo-control" for="demoBudget">
+                <span class="demo-control__top"><span>Presupuesto base</span><output id="demoBudgetOut" for="demoBudget">S/ 10.0 M</output></span>
+                <input type="range" id="demoBudget" min="6" max="16" step="0.5" value="10" aria-describedby="demoFormula">
+              </label>
+              <label class="demo-control" for="demoOvertime">
+                <span class="demo-control__top"><span>Sobrecostos por horas extras</span><output id="demoOvertimeOut" for="demoOvertime">12%</output></span>
+                <input type="range" id="demoOvertime" min="0" max="25" step="1" value="12" aria-describedby="demoFormula">
+              </label>
+              <label class="demo-control" for="demoControlRate">
+                <span class="demo-control__top"><span>Control de marcaciones</span><output id="demoControlRateOut" for="demoControlRate">60%</output></span>
+                <input type="range" id="demoControlRate" min="0" max="100" step="5" value="60" aria-describedby="demoFormula">
+              </label>
+            </div>
+            <p class="budget-demo__formula mono" id="demoFormula">Modelo ilustrativo: real = presupuesto + sobrecostos × (1 − control). No es una cifra oficial.</p>
+            <div class="demo-actions" data-demo-actions>
+              <button type="button" class="demo-action" id="demoCopyLink" data-demo-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>
+                <span>Copiar enlace del escenario</span>
+              </button>
+              <button type="button" class="demo-action" id="demoReset" data-demo-reset>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 15a7.5 7.5 0 0 0 12.4 2.4M18.5 9A7.5 7.5 0 0 0 6.1 6.6"/></svg>
+                <span>Restaurar supuestos</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="budget-demo__board">
+            <div class="budget-demo__bars" role="img" aria-label="Comparación visual entre presupuesto, real sin control y real con control">
+              <div class="demo-bar" style="--h:80%">
+                <span class="demo-bar__value" id="demoBarBudget">S/ 10.0 M</span>
+                <span class="demo-bar__track"><i class="demo-bar__fill demo-bar__fill--budget"></i></span>
+                <span class="demo-bar__label mono">Presupuesto</span>
+              </div>
+              <div class="demo-bar" id="demoBarNoControlWrap" style="--h:89.6%">
+                <span class="demo-bar__value" id="demoBarNoControl">S/ 11.2 M</span>
+                <span class="demo-bar__track"><i class="demo-bar__fill demo-bar__fill--muted"></i></span>
+                <span class="demo-bar__label mono">Sin control</span>
+              </div>
+              <div class="demo-bar" id="demoBarWithControlWrap" style="--h:83.8%">
+                <span class="demo-bar__value" id="demoBarWithControl">S/ 10.5 M</span>
+                <span class="demo-bar__track"><i class="demo-bar__fill demo-bar__fill--accent"></i></span>
+                <span class="demo-bar__label mono">Con control</span>
+              </div>
+            </div>
+            <div class="budget-demo__results" aria-live="polite">
+              <div class="demo-result">
+                <span class="mono">Ahorro estimado</span>
+                <strong id="demoSaving">S/ 0.72 M</strong>
+                <small>por el control de marcaciones</small>
+              </div>
+              <div class="demo-result demo-result--delta">
+                <span class="mono">Desviación final</span>
+                <strong id="demoDrift">+4.8%</strong>
+                <small>sobre el presupuesto</small>
+              </div>
             </div>
           </div>
         </div>
